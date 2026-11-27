@@ -1,0 +1,49 @@
+{
+ "wordmark_width": 781.39,
+ "lockup_view": [
+  -222.0,
+  -75.0,
+  1033.39,
+  208.0
+ ],
+ "wordmark_view": [
+  -30.0,
+  -72.0,
+  841.39,
+  205.0
+ ],
+ "ball": {
+  "tilt": 28.0,
+  "off": 0.0,
+  "bow": 0.2,
+  "gap": 0.12,
+  "corner": 0.1,
+  "glint": {
+   "a0": 228.0,
+   "a1": 276.0,
+   "r_out": 0.8,
+   "r_in": 0.64,
+   "kind": "band"
+  }
+ },
+ "lid_share": 0.578,
+ "base_share": 0.422,
+ "symbol_bbox": [
+  4.0,
+  4.0,
+  96.0,
+  96.0
+ ],
+ "symbol_ratio": 1.0,
+ "favicon": {
+  "gap": 0.18,
+  "glint": {
+   "a0": 232.0,
+   "a1": 270.0,
+   "r_out": 0.82,
+   "r_in": 0.58,
+   "kind": "band"
+  }
+ },
+ "icon_ball_share": 0.625
+}

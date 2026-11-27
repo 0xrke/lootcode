@@ -1,0 +1,175 @@
+[
+  {
+    "step": "add_credits(5)",
+    "layer": "L1",
+    "sig": "5ELjkcy5YsoaX8nctzZDakhdoKrQfju3dmnC7YRuEaoFTs9uHP3mPyBJmPDP4RZRsXYMRdeHiYsNJ7QTojkdbRy6",
+    "confirmMs": 677,
+    "fee": 5000,
+    "payerDelta": -5000,
+    "cu": 4200
+  },
+  {
+    "step": "delegate_state",
+    "layer": "L1",
+    "sig": "2iNdNYNGxSexgRTmpBLdMJJbH35nH7LzWjahwpu47ZVXoqdiE6eQct4A28U8sWYFHq6bCXVsaeciRM4iKGZbAXoM",
+    "confirmMs": 762,
+    "fee": 5000,
+    "payerDelta": -3137000,
+    "cu": 33497
+  },
+  {
+    "step": "delegation_visible_on_ER",
+    "l1Owner": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+    "erOwner": "8wtyJotuieHvDvFr4xd6HS5uFMpNChS11gTWTM2sRMPj",
+    "msAfterL1Confirm": 1350,
+    "pollMs": 420,
+    "credits": "7"
+  },
+  {
+    "step": "roll#1",
+    "layer": "ER",
+    "sig": "24mhb7hYZihVfJg2Fu4Cq8VcygSxexKefeG98zUXb1u6ZKqSebKNWUNE6jUPedwKhXhtF6Ecrmu6pbCf77P1zUh7",
+    "confirmMs": 666,
+    "err": null,
+    "fee": 0,
+    "payerDeltaER": 0,
+    "cu": 18222
+  },
+  {
+    "step": "callback#1",
+    "requestSig": "24mhb7hYZihVfJg2Fu4Cq8VcygSxexKefeG98zUXb1u6ZKqSebKNWUNE6jUPedwKhXhtF6Ecrmu6pbCf77P1zUh7",
+    "callbackSig": "4nnqDozgKb1dTiu3GLBr8Y8oWCaQhdKbRAtEccBF1it4uTukfnz41Qs1cqVWnkzJJnN93oX8HrrRRHudEsvDdAFT",
+    "requestSlotER": 1160214565,
+    "callbackSlotER": 1160214569,
+    "msSendToRequestConfirmed": 666,
+    "msSendToCallbackSeen": 294,
+    "msRequestConfirmedToCallbackSeen": -372,
+    "rolls": "4",
+    "credits": "6",
+    "lastValue": "17318546629126138172"
+  },
+  {
+    "step": "roll#2",
+    "layer": "ER",
+    "sig": "2fRsoP6mGZMjZ2JQr1GFHNvTNHKxZQhQoWkqLndGwWja4zRBxdZpFtufj2pwiVsveptyVoxTaWSQRK9hAYTiLEhV",
+    "confirmMs": 675,
+    "err": null,
+    "fee": 0,
+    "payerDeltaER": 0,
+    "cu": 18222
+  },
+  {
+    "step": "callback#2",
+    "requestSig": "2fRsoP6mGZMjZ2JQr1GFHNvTNHKxZQhQoWkqLndGwWja4zRBxdZpFtufj2pwiVsveptyVoxTaWSQRK9hAYTiLEhV",
+    "callbackSig": "N79HswcH43h42wtZYm2aFQ5TnXpLcKVtRKtfdYRU1dbGardmqCRt5gEnBVNh9LSwvvhjH8fhtmnLVLpJAAQPryn",
+    "requestSlotER": 1160214713,
+    "callbackSlotER": 1160214715,
+    "msSendToRequestConfirmed": 675,
+    "msSendToCallbackSeen": 201,
+    "msRequestConfirmedToCallbackSeen": -474,
+    "rolls": "5",
+    "credits": "5",
+    "lastValue": "13096570602153527100"
+  },
+  {
+    "step": "roll#3",
+    "layer": "ER",
+    "sig": "XjgFm9HPYWawBfr8EWKWKDZEFiQm9mQZD8PeFQyXwMWB3ySayEADSdGGLULG9ZCKdirP7BqyCmqmrwprQDmuAmj",
+    "confirmMs": 710,
+    "err": null,
+    "fee": 0,
+    "payerDeltaER": 0,
+    "cu": 18222
+  },
+  {
+    "step": "callback#3",
+    "requestSig": "XjgFm9HPYWawBfr8EWKWKDZEFiQm9mQZD8PeFQyXwMWB3ySayEADSdGGLULG9ZCKdirP7BqyCmqmrwprQDmuAmj",
+    "callbackSig": "5G9cYbmrje9Q96hvbvboh5xbGGaftVYLCQWxQtMFWxFiTnWcNGtND2JEcDkRMWGvCo3iABRoRdKy8HPDpRHfdte2",
+    "requestSlotER": 1160214860,
+    "callbackSlotER": 1160214862,
+    "msSendToRequestConfirmed": 710,
+    "msSendToCallbackSeen": 213,
+    "msRequestConfirmedToCallbackSeen": -497,
+    "rolls": "6",
+    "credits": "4",
+    "lastValue": "5033474344106800768"
+  },
+  {
+    "step": "commit_state",
+    "layer": "ER",
+    "sig": "5zmDLVTPnqwmmVNp5JosoLmmbFNk2AUHQybkCzCibpCKT4nhtkSTyFhvDDHxzCFLNwQvWjpLEQbejnW8uSBZ3Gck",
+    "confirmMs": 659,
+    "err": null,
+    "fee": 0,
+    "payerDeltaER": 0,
+    "cu": 32791
+  },
+  {
+    "step": "commit_visible_on_L1",
+    "msFromCommitSend": 1376,
+    "l1Owner": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+    "rolls": "6",
+    "lastValue": "5033474344106800768",
+    "credits": "4",
+    "latestL1SigsOnPda": [
+      "4ohZgwjGH541b5jnjeoKYkGHk3oQVgbNeRGwMVv8SQZ24a2S6G4UH3aNiKFKosW19NVCDFqkmxdZEoT2FGuxfJmC",
+      "2iNdNYNGxSexgRTmpBLdMJJbH35nH7LzWjahwpu47ZVXoqdiE6eQct4A28U8sWYFHq6bCXVsaeciRM4iKGZbAXoM",
+      "5ELjkcy5YsoaX8nctzZDakhdoKrQfju3dmnC7YRuEaoFTs9uHP3mPyBJmPDP4RZRsXYMRdeHiYsNJ7QTojkdbRy6"
+    ],
+    "commitLog": null
+  },
+  {
+    "step": "read_on_l1",
+    "layer": "L1",
+    "sig": "3fjqsNJKYAPbUfAvv9BKLX5z8mXVoGj4LeA6ekqb4XAfALLp6E1LqYFZwbqLA2tZSnzgGdAycymGsB78CbPFZRzT",
+    "confirmMs": 833,
+    "fee": 5000,
+    "payerDelta": -5000,
+    "cu": 4115
+  },
+  {
+    "step": "read_on_l1_result",
+    "readLog": "Program log: read_on_l1: delegated=true credits=4 rolls=6 last_value=5033474344106800768 pending=false",
+    "event": [
+      {
+        "name": "StateRead",
+        "data": {
+          "delegated": "true",
+          "credits": "4",
+          "rolls": "6",
+          "last_value": "5033474344106800768"
+        }
+      }
+    ]
+  },
+  {
+    "step": "undelegate_state",
+    "layer": "ER",
+    "sig": "UWKJggkgAeVaga4Xt6eb1a3eXBETQ2ZEA4kPBt7DhTEvZzBNW9QYf85rw1aycLWR4cpDbSf9KSTPmHqE3kWw5BJ",
+    "confirmMs": 660,
+    "err": null,
+    "fee": 0,
+    "payerDeltaER": 0,
+    "cu": 32659
+  },
+  {
+    "step": "undelegated_owner_restored",
+    "msFromUndelegateSend": 1246,
+    "owner": "8wtyJotuieHvDvFr4xd6HS5uFMpNChS11gTWTM2sRMPj",
+    "rolls": "6",
+    "credits": "4",
+    "lastValue": "5033474344106800768"
+  },
+  {
+    "step": "anchor_fetch_after_undelegate",
+    "rolls": "6",
+    "credits": "4"
+  },
+  {
+    "step": "totals",
+    "startBal": 5831569540,
+    "endBal": 5828422540,
+    "l1SpentLamports": 3147000,
+    "stateRent": 1148080
+  }
+]

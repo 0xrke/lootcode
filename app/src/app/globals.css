@@ -1,0 +1,598 @@
+@import "tailwindcss";
+
+/*
+ * lootcade · 2B Neon Spotlight design tokens.
+ * Source of truth: design/DESIGN_HANDOFF.md §2 + the <style> blocks in design/pages/*.html.
+ * Inventory for page authors: app/src/components/ui/README.md
+ */
+
+@theme {
+  /* next/font exposes --nf-display / --nf-sans on <html> (layout.tsx) */
+  --font-display: var(--nf-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--nf-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* room */
+  --color-bg: #0c0914; /* page */
+  --color-s1: #15101f; /* tone-shift surface: cards, panels, chips */
+  --color-s2: #1d1729; /* raised: pills, inputs, btn-q */
+  --color-s3: #282139; /* pill-in-pill selected */
+  --color-shot: #140d20; /* card image tile */
+  --color-stage: #0a0712; /* machine stage */
+  --color-line: #211a2e; /* row dividers */
+  --color-line-ftr: #221b30; /* footer rule */
+  --color-track: #2b2340; /* stock bar track */
+  --color-line-strong: #3a3050;
+  /* text */
+  --color-tx: #f8f4ff;
+  --color-tx2: #c7bedd;
+  --color-tx3: #a89ec4;
+  --color-on-light: #140f1e; /* text on selected light pills */
+  --color-on-light-2: #5a5170; /* counts on selected light pills */
+  /* accents (rationed: see README) */
+  --color-pink: #ff3d9a; /* CTA glow, hot dot */
+  --color-pink-fill: #d81b78; /* CTA fill (white label) */
+  --color-pink-text: #ff6cb4; /* pink text on dark */
+  --color-cyan: #2be4ff; /* live only */
+  --color-amber: #ffb547; /* jackpot / legendary only */
+  --color-new: #a6e36b; /* "new" badge dot */
+  --color-error: #ff6e7f; /* error text (never pink) */
+  --color-success: #7ee2a8; /* success text in system toasts */
+  /* tiers: 0 common · 1 rare · 2 epic · 3 legendary */
+  --color-tier-0: #d3cbea;
+  --color-tier-1: #3fe0ff;
+  --color-tier-2: #ff6ec7;
+  --color-tier-3: #ffb547;
+  --color-common: #d3cbea;
+  --color-rare: #3fe0ff;
+  --color-epic: #ff6ec7;
+  --color-legendary: #ffb547;
+  /* brand (logo only) */
+  --color-capsule: #ff3b8d;
+  --color-cream: #fff1de;
+  --color-night-ink: #16101f;
+  --color-capsule-in: #7e1747;
+  /* machine light fallbacks (prefer the machine's own style colour) */
+  --color-m1: #ff4a63;
+  --color-m2: #8e6bff;
+  --color-m3: #a6e36b;
+  --color-m4: #ff8a2a;
+  --color-m5: #ff8fd6;
+  --color-m6: #4c83ff;
+  --color-m7: #4ff2c6;
+  --color-m8: #ffc94a;
+
+  /*
+   * Bridge: the Tailwind zinc scale is remapped onto the room palette so screens that still use zinc-* look
+   * on-brand until they are rebuilt. New code uses the tokens above, not zinc-*.
+   */
+  --color-zinc-50: #fcfaff;
+  --color-zinc-100: #f8f4ff;
+  --color-zinc-200: #ebe5f6;
+  --color-zinc-300: #dcd5ec;
+  --color-zinc-400: #c7bedd;
+  --color-zinc-500: #a89ec4;
+  --color-zinc-600: #6e6488;
+  --color-zinc-700: #3a3050;
+  --color-zinc-800: #282139;
+  --color-zinc-900: #1d1729;
+  --color-zinc-950: #0c0914;
+
+  --radius-xs: 12px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-card: 24px;
+  --radius-toast: 22px;
+  --radius-panel: 28px;
+  --radius-stage: 32px;
+
+  --shadow-cta: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 61, 154, 0.55), 0 10px 36px rgba(255, 61, 154, 0.42),
+    0 0 72px rgba(255, 61, 154, 0.22);
+  --shadow-cta-hover: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 0 0 1px rgba(255, 61, 154, 0.65), 0 12px 40px rgba(255, 61, 154, 0.5),
+    0 0 84px rgba(255, 61, 154, 0.28);
+  --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-rail: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --shadow-live: 0 0 0 4px rgba(43, 228, 255, 0.16), 0 0 12px rgba(43, 228, 255, 0.8);
+  --shadow-live-badge: 0 0 10px rgba(43, 228, 255, 0.9);
+  --shadow-hotspot: 0 0 0 6px rgba(43, 228, 255, 0.18), 0 0 18px rgba(43, 228, 255, 0.7);
+  --shadow-jackpot: 0 0 0 3px rgba(255, 181, 71, 0.25), 0 0 16px rgba(255, 181, 71, 0.9);
+  --shadow-swatch-on: 0 0 0 3px #1d1729, 0 0 0 5px #f8f4ff;
+
+  --tracking-display: -0.02em;
+  --tracking-hero: -0.024em;
+  --container-page: 1280px;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-live-pulse: live-pulse 2s ease-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-ping-hot: ping-hot 2s ease-in-out infinite;
+  --animate-toast-in: toast-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes live-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(43, 228, 255, 0.35), 0 0 12px rgba(43, 228, 255, 0.8);
+    }
+    100% {
+      box-shadow: 0 0 0 8px rgba(43, 228, 255, 0), 0 0 12px rgba(43, 228, 255, 0.8);
+    }
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes ping-hot {
+    50% {
+      box-shadow: 0 0 0 12px rgba(43, 228, 255, 0.04), 0 0 18px rgba(43, 228, 255, 0.5);
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-tx);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(255, 61, 154, 0.35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tx);
+  outline-offset: 3px;
+}
+
+/* ---------- logo (design/logo, L12) ---------- */
+.lk-b {
+  fill: var(--color-capsule);
+}
+.lk-l {
+  fill: var(--color-cream);
+}
+.lk-m {
+  fill: currentColor;
+}
+@media (forced-colors: active) {
+  .lk-b,
+  .lk-l,
+  .lk-m {
+    fill: LinkText;
+  }
+}
+
+/* ---------- layout ---------- */
+@layer components {
+  /* 1280 container inside a 1440 artboard: 80 px gutters on desktop, 16 px on phones */
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 5.5vw, 80px);
+  }
+  /* display face */
+  .d {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    font-optical-sizing: auto;
+  }
+  /* addresses: Jakarta 700, slightly open (NOT a mono font) */
+  .mono {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn-p {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 60px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background: var(--color-pink-fill);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    box-shadow: var(--shadow-cta);
+    transition:
+      transform 120ms var(--ease-out-soft),
+      box-shadow 120ms var(--ease-out-soft),
+      background-color 150ms;
+  }
+  .btn-p:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-cta-hover);
+  }
+  .btn-p:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-p:disabled,
+  .btn-p[aria-disabled="true"] {
+    background: var(--color-s2);
+    color: var(--color-tx3);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .btn-q {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--color-s2);
+    color: var(--color-tx);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 150ms;
+  }
+  .btn-q:hover:not(:disabled) {
+    background: var(--color-s3);
+  }
+  .btn-q:disabled {
+    color: var(--color-tx3);
+    cursor: not-allowed;
+  }
+  .lnk {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-tx);
+    text-underline-offset: 3px;
+  }
+  .lnk > svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-tx2);
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .lnk:hover {
+    text-decoration: underline;
+  }
+  .lnk:hover > svg {
+    transform: translateX(2px);
+  }
+
+  /* ---------- pills / chips ---------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--color-s1);
+    color: var(--color-tx2);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .chip:hover {
+    color: var(--color-tx);
+  }
+  .chip > .count {
+    color: var(--color-tx3);
+  }
+  .chip.on,
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"] {
+    background: var(--color-tx);
+    color: var(--color-on-light);
+  }
+  .chip.on > .count,
+  .chip[aria-pressed="true"] > .count,
+  .chip[aria-checked="true"] > .count {
+    color: var(--color-on-light-2);
+  }
+  /* segmented control: track s1, selected s3 */
+  .seg {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--color-s1);
+  }
+  .seg > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-tx2);
+    white-space: nowrap;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .seg > *:hover {
+    color: var(--color-tx);
+  }
+  .seg > .on,
+  .seg > [aria-pressed="true"],
+  .seg > [aria-checked="true"],
+  .seg > [aria-selected="true"] {
+    background: var(--color-s3);
+    color: var(--color-tx);
+  }
+  /* overlay pill on images / stage */
+  .chip-img {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgba(12, 9, 20, 0.78);
+    color: var(--color-tx2);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chip-img b {
+    color: var(--color-tx);
+    font-weight: 700;
+  }
+
+  /* ---------- live dot ---------- */
+  .live {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    box-shadow: var(--shadow-live);
+  }
+  .live.pulse {
+    animation: var(--animate-live-pulse);
+  }
+
+  /* ---------- text effects ---------- */
+  .text-jackpot {
+    color: var(--color-amber);
+    text-shadow: 0 0 18px rgba(255, 181, 71, 0.55);
+  }
+
+  /* ---------- form controls ---------- */
+  .input {
+    width: 100%;
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--color-s2);
+    color: var(--color-tx);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    border: 1px solid transparent;
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+  }
+  textarea.input {
+    height: auto;
+    min-height: 96px;
+    padding: 12px 18px;
+    border-radius: 20px;
+  }
+  select.input {
+    appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C7BEDD' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 18px;
+  }
+  .input::placeholder {
+    color: var(--color-tx3);
+    font-weight: 500;
+  }
+  .input:hover:not(:disabled) {
+    background-color: var(--color-s3);
+  }
+  .input:focus,
+  .input:focus-visible {
+    border-color: var(--color-tx2);
+    outline: none;
+  }
+  .input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* hide a scrollbar on horizontally scrolling rows (filters on phones) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* loading placeholder */
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-s1) 0%, var(--color-s2) 50%, var(--color-s1) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-p:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ---------- wallet-adapter (connect button + modal); `html` prefix beats the adapter CSS loaded later ---------- */
+html .wallet-adapter-button {
+  font-family: var(--font-sans);
+}
+html .wallet-adapter-button-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background-color: var(--color-s2);
+  color: var(--color-tx);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+html .wallet-adapter-button-trigger:not([disabled]):hover {
+  background-color: var(--color-s3);
+}
+html .wallet-adapter-modal .wallet-adapter-button-start-icon {
+  margin-right: 14px;
+}
+html .wallet-adapter-modal .wallet-adapter-modal-wrapper {
+  background: var(--color-s1);
+  color: var(--color-tx);
+  border-radius: 32px;
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-sans);
+}
+html .wallet-adapter-modal .wallet-adapter-modal-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-tx);
+}
+html .wallet-adapter-modal .wallet-adapter-modal-button-close {
+  background: var(--color-s2);
+}
+html .wallet-adapter-modal .wallet-adapter-modal-list .wallet-adapter-button {
+  border-radius: 999px;
+  padding: 0 20px;
+  height: 52px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-tx);
+}
+html .wallet-adapter-modal .wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
+  background-color: var(--color-s2);
+}
+html .wallet-adapter-modal .wallet-adapter-modal-list-more {
+  color: var(--color-tx2);
+  font-family: var(--font-sans);
+}
+html .wallet-adapter-modal .wallet-adapter-modal-overlay {
+  background: rgba(8, 6, 14, 0.72);
+}
+html .wallet-adapter-dropdown-list {
+  background: var(--color-s2);
+  border-radius: 22px;
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-sans);
+}
+html .wallet-adapter-dropdown-list-item {
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  height: 44px;
+}
+html .wallet-adapter-dropdown-list-item:not([disabled]):hover {
+  background-color: var(--color-s3);
+}
+
+html .wallet-adapter-modal .wallet-adapter-modal-title {
+  font-size: 26px;
+  line-height: 1.15;
+}
+html .wallet-adapter-modal .wallet-adapter-modal-list li:not(:first-of-type) {
+  margin-top: 4px;
+}
+html .wallet-adapter-modal .wallet-adapter-modal-list .wallet-adapter-button span {
+  color: var(--color-tx3);
+  font-size: 13px;
+}
+html .wallet-adapter-modal .wallet-adapter-modal-button-close svg {
+  fill: var(--color-tx2);
+}
+
+/* header wallet trigger: keeps the .wallet-adapter-button class (e2e hook) but is styled as .btn-q / .wallet pill */
+.wallet-adapter-button.lc-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background-color: var(--color-s2);
+  color: var(--color-tx);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 150ms;
+}
+.wallet-adapter-button.lc-wallet:not([disabled]):hover {
+  background-color: var(--color-s3);
+}
+.wallet-adapter-button.lc-wallet-on {
+  gap: 14px;
+  padding: 0 6px 0 20px;
+}
+@media (max-width: 399px) {
+  .wallet-adapter-button.lc-wallet {
+    height: 44px;
+    padding: 0 16px;
+  }
+  .wallet-adapter-button.lc-wallet-on {
+    padding: 0;
+    gap: 0;
+    background-color: transparent;
+  }
+}

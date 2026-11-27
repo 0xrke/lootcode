@@ -1,0 +1,18 @@
+packages:
+  - app
+  - sdk
+  - scripts
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  # native addons with pure-JS fallbacks (pulled by @solana/web3.js v1 / spl-token); not needed in the browser
+  bigint-buffer: false
+  bufferutil: false
+  utf-8-validate: false
+  esbuild: false   # tsx (sdk/scripts): uses the prebuilt @esbuild/<platform> binary
+
+minimumReleaseAgeExclude:
+  - '@vitest/mocker@5.1.2'
+  - '@vitest/spy@5.1.2'
+  - vitest@5.1.2

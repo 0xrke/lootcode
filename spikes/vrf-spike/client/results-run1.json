@@ -1,0 +1,26 @@
+{
+  "rpc": "https://api.devnet.solana.com",
+  "program": "2oN1YEuc4KtWewkcSfGjAcQsxnTBq5BPze8nckALsnf1",
+  "statePda": "5qYzx2xafHsubLqLgLfrpAkKewYeZJCZLQm7rZC4KoY6",
+  "at": "2026-11-25T15:20:40.542Z",
+  "rows": [
+    {
+      "label": "base#1",
+      "nonce": 1,
+      "requestSig": "516UKuVAetZ1m3T45f8ZZP8XMvRwENT4hryWbgq3YfGhhfdosSUAKccG1AxuUKFNJm3z2Azasp6WXzqs8bTLPPmH",
+      "callbackSig": "3hBivpoAS6uGVrL1RgFGYRPTGkjyYMhfQH6DrFuWSLmFwfQ9gpeLyutek7cquCaEuMmRzQ3LSkvG1sCr8A7Fxanx",
+      "requestSlot": 526192484,
+      "callbackSlot": 526192487,
+      "latencyPollMs": 728,
+      "latencySubMs": 575,
+      "payerDeltaLamports": 505000,
+      "requestFeeLamports": 5000,
+      "requestCu": 20996,
+      "callbackTxCu": 32359,
+      "callbackProgramCu": 5339,
+      "oracle": "vrfkfM4uoisXZQPrFiS2brY4oMkU9EWjyvmvqaFd5AS",
+      "callbackExtraAccounts": 0,
+      "roll": "2854407934930967325"
+    }
+  ]
+}

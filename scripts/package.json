@@ -1,0 +1,29 @@
+{
+  "name": "@lootcade/scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "admin-init": "tsx admin-init.ts",
+    "e2e": "tsx e2e-devnet.ts",
+    "seed-demo": "tsx seed-demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@lootcade/sdk": "workspace:*",
+    "@metaplex-foundation/mpl-token-metadata": "4.0.0",
+    "@metaplex-foundation/umi": "1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "1.6.0",
+    "@metaplex-foundation/umi-web3js-adapters": "1.6.0",
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0",
+    "bn.js": "5.2.5"
+  },
+  "devDependencies": {
+    "@types/bn.js": "5.2.0",
+    "@types/node": "^24.0.0",
+    "playwright-core": "1.65.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

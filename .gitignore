@@ -1,0 +1,23 @@
+# secrets: never commit
+keys/
+.env*.local
+*.pem
+id.json
+
+# deps / build
+node_modules/
+target/
+.next/
+.anchor/
+test-ledger/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# large local artifacts (screenshots, renders)
+shots/
+
+# misc
+.DS_Store
+*.log
+.vercel

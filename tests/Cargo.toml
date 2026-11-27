@@ -1,0 +1,24 @@
+[package]
+name = "lootcade-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "MagicSVM integration tests for the lootcade program (L1 + simulated ER + VRF)"
+
+# Separate workspace: magicsvm pulls a different solana/ephemeral SDK cohort than the SBF build.
+[workspace]
+
+[dev-dependencies]
+anchor-lang = "=1.2.2"
+lootcade = { path = "../programs/lootcade", features = ["no-entrypoint"] }
+magicsvm = "=0.3.0"
+solana-address = "2"
+solana-clock = "3"
+solana-instruction = { version = "3", features = ["bincode"] }
+solana-keypair = "3"
+solana-message = "4"
+solana-signer = "3"
+solana-signature = "3"
+solana-transaction = "4"
+serde_json = "1"
+solana-account = "4"

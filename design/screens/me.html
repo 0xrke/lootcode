@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lootcade — Neon Spotlight · My machines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+.lc-root{--bg:#0C0914;--s1:#15101F;--s2:#1D1729;--s3:#282139;--tx:#F8F4FF;--tx2:#C7BEDD;--tx3:#A89EC4;--pink:#FF3D9A;--pinkt:#FF6CB4;--pinkf:#D81B78;--cyan:#2BE4FF;--amber:#FFB547;--leg:#FFB547;--epic:#FF6EC7;--rare:#3FE0FF;--com:#D3CBEA;--capsule:#FF3B8D;--cream:#FFF1DE;--red:#FF6B7A;
+  background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased}
+.lc-root *{box-sizing:border-box}
+:where(.lc-root) a{color:inherit;text-decoration:none}
+:where(.lc-root) :is(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+:where(.lc-root) :is(ul,ol){list-style:none}
+.lc-root button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 80px;position:relative}
+.d{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.ic{width:20px;height:20px;flex:none}
+.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.i2{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(43,228,255,.16),0 0 12px rgba(43,228,255,.8);flex:none}
+.m1{--c:#FF4A63}.m2{--c:#8E6BFF}.m3{--c:#A6E36B}.m4{--c:#FF8A2A}.m6{--c:#4C83FF}.m8{--c:#FFC94A}
+
+/* buttons */
+.btn-p{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border-radius:999px;background:var(--pinkf);color:#fff;font-size:18px;font-weight:800;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,61,154,.55),0 10px 36px rgba(255,61,154,.42),0 0 72px rgba(255,61,154,.22)}
+.btn-p .ic{width:22px;height:22px}
+.btn-q{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--s2);color:var(--tx);font-size:14px;font-weight:700;white-space:nowrap}
+.btn-q .ic{width:16px;height:16px;color:var(--tx2)}
+.lc-root .btn-x{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;color:var(--red);white-space:nowrap}
+.btn-x .ic{width:16px;height:16px}
+.btn-x.off{color:var(--tx3);cursor:default}
+.lc-root .btn-d{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:rgba(255,107,122,.24);color:var(--red);font-size:14px;font-weight:800;white-space:nowrap}
+.btn-d .ic{width:16px;height:16px}
+.lc-root .quiet{display:inline-flex;align-items:center;height:44px;padding:0 10px;font-size:14px;font-weight:700;color:var(--tx2)}
+
+/* header (verbatim from pages/machine.html) */
+.hdr .wrap{display:flex;align-items:center;height:88px;gap:48px}
+/* L12 Gacha Ball lockup: ball 30 px, x-height 20 px, stems ~4.9 px (same weight as the old 30 px wordmark); lifted 2 px so its x-height centres on the nav labels and its ink centroid sits on the 44 px row centre */
+.logo{display:flex;align-items:center;flex:none;height:44px;border-radius:12px}
+.logo:focus-visible{outline-offset:6px}
+.lockup{display:block;width:197.3px;height:30px;position:relative;top:-2px}
+.lk-b{fill:var(--capsule)}.lk-l{fill:var(--cream)}.lk-m{fill:var(--tx2)}
+/* Windows High Contrast: fills set through custom properties are not forced, so the logo falls back to the one-colour mark */
+@media (forced-colors:active){.lk-b,.lk-l,.lk-m{fill:LinkText} }
+.nav{display:flex;gap:4px;flex:1}
+.nav a{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;color:var(--tx2)}
+.nav a.on{background:var(--s2);color:var(--tx)}
+.wallet{display:flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 20px;border-radius:999px;background:var(--s2);font-size:15px;font-weight:700}
+.wallet small{font-size:13px;color:var(--tx2);font-weight:600}
+.addr{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:var(--s3);font-size:14px}
+/* identicon in violet, not pink: the logo stays the only pink ball in the header */
+.ava{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#E4DAFF,#8E6BFF 45%,#3A2A80)}
+/* footer */
+.ftr{margin-top:120px;border-top:1px solid #221B30}
+.ftr .wrap{display:flex;align-items:center;gap:40px;height:104px}
+/* footer sign-off: one-colour lockup in --tx2; at a 24 px ball the kit's small cut (favicon.svg) replaces the master ball */
+.ftr .lockup{width:157.9px;height:24px;top:-1px}
+.ftr nav{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--tx2)}
+.ftr p{margin-left:auto;font-size:14px;color:var(--tx3)}
+
+/* page head */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;padding-top:24px}
+.ph h1{font-size:60px;line-height:1;font-weight:800;letter-spacing:-.026em}
+.ph p{margin-top:14px;max-width:620px;font-size:18px;color:var(--tx2)}
+
+/* totals */
+.tots{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;margin-top:40px}
+.tot{padding:24px 28px;border-radius:24px;background:var(--s1)}
+.tot-k{font-size:14px;font-weight:600;color:var(--tx2)}
+.tot-v{margin-top:6px;font-family:'Bricolage Grotesque',sans-serif;font-size:40px;font-weight:800;letter-spacing:-.025em;line-height:1.05;white-space:nowrap}
+.tot-v small{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:var(--tx2);letter-spacing:0}
+.tot-s{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--tx2)}
+.tot-s b{color:var(--tx)}
+.tot.ready{display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+/* list */
+.lh{display:flex;align-items:center;gap:12px;margin-top:64px}
+.lh h2{font-size:32px;font-weight:800;line-height:1.1;margin-right:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--s1);font-size:15px;font-weight:600;color:var(--tx2)}
+.chip span{color:var(--tx3);font-weight:600}
+.chip.on{background:var(--tx);color:#140F1E}
+.chip.on span{color:#5A5170}
+.lh .sort{margin-left:auto;font-size:14px;color:var(--tx2)}
+.lh .sort b{color:var(--tx)}
+
+.cols,.row{display:grid;grid-template-columns:72px minmax(0,1fr) 150px 104px 164px 124px 290px;align-items:center;gap:16px}
+.cols{margin-top:24px;padding:0 24px 10px;font-size:13px;font-weight:600;color:var(--tx3)}
+.cols span:last-child{text-align:right}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{padding:14px 24px 14px 14px;border-radius:24px;background:var(--s1)}
+.th{position:relative;width:72px;height:96px;border-radius:16px;overflow:hidden;background:#140D20}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.row.gone .th img{filter:grayscale(1) brightness(.7)}
+.nm b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{display:block;margin-top:2px;font-size:14px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.stp{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:var(--s2);font-size:13px;font-weight:800}
+.stp i{width:8px;height:8px;border-radius:50%;background:var(--tx3)}
+.stp.lv{color:var(--tx)}
+.stp.lv .live{width:8px;height:8px}
+.stp.dr{color:var(--tx2)}
+.stp.dr i{background:none;box-shadow:inset 0 0 0 2px var(--tx3)}
+.stp.up{color:var(--amber)}
+.stp.up i{background:var(--amber)}
+.stp.en{color:var(--tx2)}
+.st small{font-size:13px;font-weight:600;color:var(--tx3);padding-left:2px}
+.pr{font-size:16px;font-weight:800;white-space:nowrap}
+.pr small{display:block;font-size:13px;font-weight:600;color:var(--tx3)}
+.sold b{font-size:16px;font-weight:800}
+.sold small{font-size:13px;font-weight:600;color:var(--tx3)}
+.bar{display:block;height:4px;margin-top:10px;border-radius:4px;background:#2B2340;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.gone .bar i{background:#5A4F75}
+.rev b{display:block;font-size:16px;font-weight:800;white-space:nowrap}
+.rev small{display:block;font-size:13px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.rev small.ok{color:var(--tx3)}
+.acts{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.acts .note{font-size:13px;font-weight:600;color:var(--tx3);text-align:right;line-height:1.35}
+
+/* confirm (End machine) */
+.row.open{border-radius:24px 24px 0 0;padding-bottom:16px}
+.confirm{display:flex;align-items:center;gap:20px;margin-top:-8px;padding:20px 24px 20px 106px;border-radius:0 0 24px 24px;background:var(--s2)}
+.cf-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,107,122,.16);color:var(--red);flex:none}
+.confirm p{flex:1;font-size:15px;line-height:1.5;color:var(--tx2)}
+.confirm p b{display:block;font-size:17px;color:var(--tx)}
+.confirm .acts{gap:8px}
+
+.foot-note{display:flex;align-items:center;gap:10px;margin-top:20px;padding-left:4px;font-size:14px;color:var(--tx2)}
+.foot-note .ic{width:18px;height:18px;color:var(--cyan)}
+
+/* empty state variant */
+.sec{padding-top:120px}
+.var-k{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--tx3)}
+.var-k::after{content:"";flex:1;height:1px;background:#241D33}
+.empty-h{display:flex;align-items:flex-end;justify-content:space-between;margin-top:32px}
+.empty-h h2{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.024em}
+.zero{display:flex;gap:32px;font-size:15px;color:var(--tx3)}
+.zero b{color:var(--tx2);font-weight:700}
+.empty{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:32px;padding:64px 0 72px;border-radius:32px;background:var(--s1);text-align:center;overflow:hidden}
+.crit{display:flex;align-items:flex-end;gap:4px;height:132px}
+.cr{width:104px;height:104px;background-position:center;background-size:contain;background-repeat:no-repeat}
+.cr1{background-image:url(../shared/prizes/sprout-frog.webp);transform:rotate(-8deg)}
+.cr2{width:132px;height:132px;background-image:url(../shared/prizes/mochi-cat.webp)}
+.cr3{background-image:url(../shared/prizes/toast-bunny.webp);transform:rotate(8deg)}
+.slot{width:420px;height:12px;margin-top:-4px;border-radius:50%;background:radial-gradient(closest-side,rgba(142,107,255,.35),rgba(142,107,255,0))}
+.empty h3{margin-top:24px;font-family:'Bricolage Grotesque',sans-serif;font-size:40px;font-weight:800;letter-spacing:-.024em;line-height:1.05}
+.empty>p{margin-top:12px;max-width:520px;font-size:18px;color:var(--tx2)}
+.steps3{display:flex;gap:10px;margin-top:28px}
+.steps3 span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 8px;border-radius:999px;background:var(--s2);font-size:14px;font-weight:700;color:var(--tx2)}
+.steps3 b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--s3);font-size:13px;color:var(--tx)}
+.empty .ctas{display:flex;align-items:center;gap:28px;margin-top:36px}
+.lnk{display:inline-flex;align-items:center;gap:6px;height:48px;font-size:16px;font-weight:700;color:var(--tx)}
+.lnk .ic{width:18px;height:18px;color:var(--tx2)}
+</style>
+</head>
+<body>
+<div class="lc-root">
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="../pages/home.html"><svg class="lockup" viewBox="-192 -45 973.39 148" role="img" aria-label="lootcade"><path class="lk-b" d="M-189.84 11.12Q-192 19.81 -192 29Q-192 59.65 -170.33 81.33Q-148.65 103 -118 103Q-98.4 103 -81.47 93.37Q-70.9 87.36 -62.99 78.54Q-62.5 78 -62.13 77.37Q-61.76 76.75 -61.52 76.06Q-61.28 75.37 -61.17 74.65Q-61.07 73.93 -61.11 73.2Q-61.15 72.47 -61.33 71.77Q-61.51 71.06 -61.82 70.4Q-62.14 69.75 -62.58 69.16Q-63.01 68.58 -63.55 68.09Q-65.15 66.66 -67.27 66.3Q-74.19 65.14 -81.01 63.48Q-93.02 60.57 -104.57 56.18Q-116.12 51.79 -127.03 45.99Q-137.94 40.19 -148.04 33.07Q-158.14 25.95 -167.27 17.62Q-172.46 12.89 -177.29 7.8Q-177.79 7.27 -178.39 6.85Q-178.99 6.43 -179.65 6.14Q-180.32 5.84 -181.03 5.68Q-181.74 5.52 -182.47 5.5Q-183.2 5.49 -183.91 5.61Q-184.63 5.73 -185.31 5.99Q-185.99 6.26 -186.61 6.65Q-187.23 7.04 -187.75 7.54Q-189.32 9.02 -189.84 11.12Z"></path><path class="lk-l" d="M-44 29Q-44 -1.65 -65.67 -23.33Q-87.35 -45 -118 -45Q-137.63 -45 -154.58 -35.34Q-168.46 -27.44 -177.73 -14.71Q-178.47 -13.7 -178.83 -12.5Q-179.19 -11.31 -179.15 -10.06Q-179.1 -8.81 -178.64 -7.65Q-178.18 -6.48 -177.37 -5.54Q-169.84 3.26 -161.29 11.06Q-152.57 19.01 -142.92 25.81Q-133.28 32.61 -122.86 38.15Q-112.45 43.69 -101.42 47.88Q-90.39 52.07 -78.92 54.85Q-67.66 57.58 -56.16 58.91Q-54.92 59.05 -53.7 58.78Q-52.48 58.51 -51.41 57.85Q-50.35 57.19 -49.56 56.22Q-48.78 55.25 -48.35 54.08Q-44 42.04 -44 29ZM-157.61 -14.99Q-138.03 -32.63 -111.81 -29.88Q-110.64 -29.75 -109.61 -29.19Q-108.57 -28.63 -107.83 -27.71Q-107.09 -26.8 -106.75 -25.67Q-106.42 -24.54 -106.54 -23.37Q-106.67 -22.2 -107.23 -21.16Q-107.79 -20.13 -108.71 -19.39Q-109.62 -18.65 -110.75 -18.31Q-111.88 -17.98 -113.05 -18.1Q-134.02 -20.3 -149.69 -6.2Q-150.57 -5.41 -151.68 -5.01Q-152.79 -4.62 -153.96 -4.68Q-155.14 -4.74 -156.2 -5.25Q-157.26 -5.76 -158.05 -6.63Q-158.84 -7.51 -159.23 -8.62Q-159.62 -9.73 -159.56 -10.9Q-159.5 -12.08 -158.99 -13.14Q-158.49 -14.21 -157.61 -14.99ZM0 -42V100H24V-42H0ZM143 50C143 20.73 119.27 -3 90 -3C60.73 -3 37 20.73 37 50C37 79.27 60.73 103 90 103C119.27 103 143 79.27 143 50ZM117.5 50C117.5 65.19 105.19 77.5 90 77.5C74.81 77.5 62.5 65.19 62.5 50C62.5 34.81 74.81 22.5 90 22.5C105.19 22.5 117.5 34.81 117.5 50ZM259 50C259 20.73 235.27 -3 206 -3C176.73 -3 153 20.73 153 50C153 79.27 176.73 103 206 103C235.27 103 259 79.27 259 50ZM233.5 50C233.5 65.19 221.19 77.5 206 77.5C190.81 77.5 178.5 65.19 178.5 50C178.5 34.81 190.81 22.5 206 22.5C221.19 22.5 233.5 34.81 233.5 50ZM281 -22V100H305V-22H281ZM266 0V21H326V0H266ZM428.39 85.46 409.44 68.4C401.82 76.86 389.78 79.75 379.15 75.67C368.52 71.59 361.5 61.39 361.5 50C361.5 38.61 368.52 28.41 379.15 24.33C389.78 20.25 401.82 23.14 409.44 31.6L428.39 14.54C413.71 -1.77 390.5 -7.34 370.01 0.52C349.52 8.38 336 28.06 336 50C336 71.94 349.52 91.62 370.01 99.48C390.5 107.34 413.71 101.77 428.39 85.46ZM544.39 50C544.39 20.73 520.66 -3 491.39 -3C462.12 -3 438.39 20.73 438.39 50C438.39 79.27 462.12 103 491.39 103C520.66 103 544.39 79.27 544.39 50ZM518.89 50C518.89 65.19 506.57 77.5 491.39 77.5C476.2 77.5 463.89 65.19 463.89 50C463.89 34.81 476.2 22.5 491.39 22.5C506.57 22.5 518.89 34.81 518.89 50ZM520.89 0V100H544.89V0H520.89ZM662.89 50C662.89 20.73 639.16 -3 609.89 -3C580.62 -3 556.89 20.73 556.89 50C556.89 79.27 580.62 103 609.89 103C639.16 103 662.89 79.27 662.89 50ZM637.39 50C637.39 65.19 625.07 77.5 609.89 77.5C594.7 77.5 582.39 65.19 582.39 50C582.39 34.81 594.7 22.5 609.89 22.5C625.07 22.5 637.39 34.81 637.39 50ZM639.39 -42V100H663.39V-42H639.39ZM767.78 85.46 748.83 68.4C739.96 78.25 725.33 80.38 714.02 73.45C702.72 66.53 697.96 52.53 702.71 40.15C707.46 27.78 720.36 20.55 733.39 22.96C746.43 25.38 755.89 36.74 755.89 50H781.39C781.39 24.45 763.16 2.54 738.04 -2.11C712.93 -6.77 688.06 7.16 678.91 31.01C669.75 54.86 678.91 81.85 700.7 95.19C722.48 108.54 750.68 104.45 767.78 85.46ZM698.89 36.5V57.5H780.86C781.86 50.49 781.44 43.35 779.64 36.5H698.89Z"></path></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../pages/home.html">Explore</a>
+      <a href="#">Create machine</a>
+      <a class="on" href="me.html">My machines</a>
+      <a href="#">Activity</a>
+    </nav>
+    <a class="wallet" href="#">124.50 <small>USDC</small><span class="addr"><span class="ava"></span>7xKX…3fQa</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ph">
+    <div>
+      <h1 class="d">My machines</h1>
+      <p>Pull your revenue out any time. Loot unlocks when a machine sells out or hits its end date.</p>
+    </div>
+    <a class="btn-p" href="create.html">Create a machine<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 5v14M5 12h14"></path></svg></a>
+  </div>
+
+  <section class="tots" aria-label="Totals">
+    <div class="tot ready">
+      <div>
+        <p class="tot-k">Ready to withdraw</p>
+        <p class="tot-v">3.42 SOL <small>+ 6.50 USDC</small></p>
+        <p class="tot-s">3 machines · 5% fee</p>
+      </div>
+      <a class="btn-q" href="#">Withdraw all</a>
+    </div>
+    <div class="tot">
+      <p class="tot-k">Revenue, all time</p>
+      <p class="tot-v">61.90 <small>SOL</small></p>
+      <p class="tot-s">+ 28 USDC from Matcha Mini</p>
+    </div>
+    <div class="tot">
+      <p class="tot-k">Pulls</p>
+      <p class="tot-v">559</p>
+      <p class="tot-s"><b>38</b> in the last 24h</p>
+    </div>
+    <div class="tot">
+      <p class="tot-k">Live machines</p>
+      <p class="tot-v">3 <small>of 7</small></p>
+      <p class="tot-s"><span class="live"></span>1 draft · 3 ended</p>
+    </div>
+  </section>
+
+  <section aria-label="Machines">
+    <div class="lh">
+      <h2 class="d">Your arcade</h2>
+      <a class="chip on" href="#">All <span>7</span></a>
+      <a class="chip" href="#">Live <span>3</span></a>
+      <a class="chip" href="#">Draft <span>1</span></a>
+      <a class="chip" href="#">Ended <span>3</span></a>
+      <p class="sort">Sorted by <b>needs you first</b></p>
+    </div>
+    <p class="cols"><span></span><span>Machine</span><span>Status</span><span>Price</span><span>Sold</span><span>Revenue</span><span>Actions</span></p>
+
+    <div class="rows">
+      <!-- time's up: needs ending -> confirm open -->
+      <div class="row m4 open">
+        <span class="th"><img src="../pages/img/m4.jpg" alt="Tangerine Tower claw machine"></span>
+        <p class="nm"><b>Tangerine Tower</b><span>Claw · box · grip 40% · Nov 2</span></p>
+        <p class="st"><span class="stp up"><i></i>Time's up</span><small>end date Nov 24</small></p>
+        <p class="pr">0.2 SOL<small>per play</small></p>
+        <div class="sold"><b>23</b> <small>/ 40 won · 57 plays</small><span class="bar"><i style="width:57.5%"></i></span></div>
+        <p class="rev"><b>11.40 SOL</b><small class="ok">all withdrawn</small></p>
+        <div class="acts"><button type="button" class="btn-x" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="i" x="6" y="6" width="12" height="12" rx="2"></rect></svg>End machine</button></div>
+      </div>
+      <div class="confirm" role="alertdialog" aria-label="Confirm end machine">
+        <span class="cf-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 4l9 16H3l9-16z"></path><path class="i" d="M12 10v4M12 17h.01"></path></svg></span>
+        <p><b>End Tangerine Tower for good?</b>The claw powers off and no one can play again. You can then reclaim the 17 prizes left. This can't be undone.</p>
+        <div class="acts"><button type="button" class="quiet">Keep it</button><button type="button" class="btn-d">Yes, end it</button></div>
+      </div>
+
+      <div class="row m1">
+        <span class="th"><img src="../pages/img/m1.jpg" alt="Cherry Pop gacha machine"></span>
+        <p class="nm"><b>Cherry Pop · run 2</b><span>Gacha · box</span></p>
+        <p class="st"><span class="stp lv"><span class="live"></span>Live</span><small>ends Dec 14</small></p>
+        <p class="pr">0.05 SOL<small>per pull</small></p>
+        <div class="sold"><b>58</b> <small>/ 200 sold</small><span class="bar"><i style="width:29%"></i></span></div>
+        <p class="rev"><b>2.90 SOL</b><small>1.20 ready</small></p>
+        <div class="acts"><a class="btn-q" href="#">Withdraw 1.20 SOL</a><span class="btn-x off" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="i" x="5" y="11" width="14" height="9" rx="2"></rect><path class="i" d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>End</span></div>
+      </div>
+
+      <div class="row m2">
+        <span class="th"><img src="../pages/img/m2.jpg" alt="Midnight Grab claw machine"></span>
+        <p class="nm"><b>Midnight Grab</b><span>Claw · box · grip 45%</span></p>
+        <p class="st"><span class="stp lv"><span class="live"></span>Live</span><small>ends Nov 28 · in 2 days</small></p>
+        <p class="pr">0.1 SOL<small>per play</small></p>
+        <div class="sold"><b>29</b> <small>/ 90 won · 71 plays</small><span class="bar"><i style="width:32.2%"></i></span></div>
+        <p class="rev"><b>7.10 SOL</b><small>2.22 ready</small></p>
+        <div class="acts"><a class="btn-q" href="#">Withdraw 2.22 SOL</a><span class="btn-x off" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="i" x="5" y="11" width="14" height="9" rx="2"></rect><path class="i" d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>End</span></div>
+      </div>
+
+      <div class="row m3">
+        <span class="th"><img src="../pages/img/m3.jpg" alt="Matcha Mini gacha machine"></span>
+        <p class="nm"><b>Matcha Mini</b><span>Gacha · fixed %</span></p>
+        <p class="st"><span class="stp lv"><span class="live"></span>Live</span><small>no end date</small></p>
+        <p class="pr">0.25 USDC<small>per pull</small></p>
+        <div class="sold"><b>112</b> <small>/ 500 sold</small><span class="bar"><i style="width:22.4%"></i></span></div>
+        <p class="rev"><b>28.00 USDC</b><small>6.50 ready</small></p>
+        <div class="acts"><a class="btn-q" href="#">Withdraw 6.50 USDC</a><span class="btn-x off" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="i" x="5" y="11" width="14" height="9" rx="2"></rect><path class="i" d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>End</span></div>
+      </div>
+
+      <div class="row m6">
+        <span class="th"><img src="../pages/img/m6.jpg" alt="Blue Chip run 2 claw machine, draft"></span>
+        <p class="nm"><b>Blue Chip · run 2</b><span>Claw · stopped at Odds</span></p>
+        <p class="st"><span class="stp dr"><i></i>Draft</span><small>edited 12 min ago</small></p>
+        <p class="pr">0.1 SOL<small>per play</small></p>
+        <div class="sold"><b>0</b> <small>/ 60 · not funded</small><span class="bar"><i style="width:0%"></i></span></div>
+        <p class="rev"><b>—</b><small class="ok">nothing yet</small></p>
+        <div class="acts"><button type="button" class="quiet">Delete draft</button><a class="btn-q" href="create.html">Continue setup</a></div>
+      </div>
+
+      <div class="row m8 gone">
+        <span class="th"><img src="../pages/img/m8.jpg" alt="Gold Rush gacha machine, ended"></span>
+        <p class="nm"><b>Gold Rush · run 1</b><span>Gacha · box · Oct 30 – Nov 21</span></p>
+        <p class="st"><span class="stp en"><i></i>Ended</span><small>end date Nov 21</small></p>
+        <p class="pr">0.5 SOL<small>per pull</small></p>
+        <div class="sold"><b>61</b> <small>/ 80 sold</small><span class="bar"><i style="width:76.3%"></i></span></div>
+        <p class="rev"><b>30.50 SOL</b><small class="ok">all withdrawn</small></p>
+        <div class="acts"><a class="btn-q" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"></path></svg>Reclaim remaining loot · 19</a></div>
+      </div>
+
+      <div class="row m1 gone">
+        <span class="th"><img src="../pages/img/m1.jpg" alt="Cherry Pop run 1, sold out"></span>
+        <p class="nm"><b>Cherry Pop · run 1</b><span>Gacha · box · Oct 28 – Nov 3</span></p>
+        <p class="st"><span class="stp en"><i></i>Ended</span><small>sold out Nov 3</small></p>
+        <p class="pr">0.05 SOL<small>per pull</small></p>
+        <div class="sold"><b>200</b> <small>/ 200 sold</small><span class="bar"><i style="width:100%"></i></span></div>
+        <p class="rev"><b>10.00 SOL</b><small class="ok">all withdrawn</small></p>
+        <div class="acts"><p class="note">All popped, nothing to reclaim</p><a class="btn-q" href="#">Run it again</a></div>
+      </div>
+    </div>
+    <p class="foot-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"></path></svg>End unlocks after a sell-out or the end date. Until then the loot stays in the vault, that's the deal with players.</p>
+  </section>
+
+  <!-- variant: empty state -->
+  <section class="sec" aria-label="Empty state variant">
+    <p class="var-k">Variant · no machines yet</p>
+    <div class="empty-h">
+      <h2 class="d">My machines</h2>
+      <p class="zero"><span><b>0 SOL</b> revenue</span><span><b>0</b> pulls</span><span><b>0</b> live</span></p>
+    </div>
+    <div class="empty">
+      <div class="crit" aria-hidden="true"><span class="cr cr1"></span><span class="cr cr2"></span><span class="cr cr3"></span></div>
+      <span class="slot" aria-hidden="true"></span>
+      <h3>Your arcade is empty</h3>
+      <p>These three are waiting for a machine. Stock one with tokens or NFTs, set a price and go live in about three minutes.</p>
+      <div class="steps3"><span><b>1</b>Pick a body</span><span><b>2</b>Add prizes</span><span><b>3</b>Set odds &amp; price</span></div>
+      <div class="ctas">
+        <a class="btn-p" href="create.html">Create your first machine<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 5v14M5 12h14"></path></svg></a>
+        <a class="lnk" href="#">Creator guide<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M9 6l6 6-6 6"></path></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a class="logo" href="../pages/home.html"><svg class="lockup" viewBox="-192 -45 973.39 148" role="img" aria-label="lootcade"><g transform="translate(-192 -45) scale(1.48)"><path class="lk-m" d="M1.02 39.87Q0 44.83 0 50Q0 70.71 14.64 85.36Q29.29 100 50 100Q62.79 100 73.95 93.9Q80.62 90.25 85.8 84.93Q86.49 84.22 86.86 83.3Q87.23 82.37 87.22 81.38Q87.2 80.38 86.81 79.47Q86.42 78.56 85.7 77.86Q84.6 76.79 83.08 76.52Q78.83 75.78 74.64 74.76Q66.43 72.77 58.54 69.77Q50.65 66.77 43.19 62.8Q35.74 58.84 28.84 53.97Q21.94 49.11 15.7 43.42Q12.51 40.51 9.52 37.41Q8.83 36.69 7.91 36.29Q7 35.9 6.01 35.88Q5.01 35.86 4.09 36.22Q3.16 36.59 2.45 37.28Q1.33 38.35 1.02 39.87Z"></path><path class="lk-m" d="M100 50Q100 29.29 85.36 14.64Q70.71 -0 50 -0Q37.16 0 25.98 6.14Q16.94 11.1 10.67 19.11Q10.14 19.79 9.87 20.61Q9.59 21.43 9.61 22.3Q9.63 23.16 9.94 23.97Q10.24 24.78 10.8 25.43L10.83 25.47Q15.94 31.46 21.76 36.77Q27.58 42.08 34.02 46.62Q40.46 51.16 47.42 54.86Q54.37 58.55 61.74 61.35Q69.1 64.15 76.76 66.01Q84.41 67.87 92.24 68.75L92.29 68.76Q93.15 68.85 93.99 68.66Q94.84 68.46 95.56 67.99Q96.29 67.52 96.82 66.83Q97.34 66.15 97.61 65.33Q100 57.92 100 50ZM24.76 17.69Q35.88 9 50 9Q51.19 9 52.3 9.46Q53.4 9.91 54.24 10.76Q55.09 11.6 55.54 12.7Q56 13.81 56 15Q56 16.19 55.54 17.3Q55.09 18.4 54.24 19.24Q53.4 20.09 52.3 20.54Q51.19 21 50 21Q40.01 21 32.15 27.15Q31.21 27.88 30.06 28.2Q28.91 28.52 27.72 28.37Q26.54 28.23 25.5 27.64Q24.46 27.05 23.72 26.11Q22.99 25.17 22.67 24.02Q22.35 22.87 22.5 21.69Q22.64 20.5 23.23 19.47Q23.82 18.43 24.76 17.69Z"></path></g><path class="lk-m" d="M0 -42V100H24V-42H0ZM143 50C143 20.73 119.27 -3 90 -3C60.73 -3 37 20.73 37 50C37 79.27 60.73 103 90 103C119.27 103 143 79.27 143 50ZM117.5 50C117.5 65.19 105.19 77.5 90 77.5C74.81 77.5 62.5 65.19 62.5 50C62.5 34.81 74.81 22.5 90 22.5C105.19 22.5 117.5 34.81 117.5 50ZM259 50C259 20.73 235.27 -3 206 -3C176.73 -3 153 20.73 153 50C153 79.27 176.73 103 206 103C235.27 103 259 79.27 259 50ZM233.5 50C233.5 65.19 221.19 77.5 206 77.5C190.81 77.5 178.5 65.19 178.5 50C178.5 34.81 190.81 22.5 206 22.5C221.19 22.5 233.5 34.81 233.5 50ZM281 -22V100H305V-22H281ZM266 0V21H326V0H266ZM428.39 85.46 409.44 68.4C401.82 76.86 389.78 79.75 379.15 75.67C368.52 71.59 361.5 61.39 361.5 50C361.5 38.61 368.52 28.41 379.15 24.33C389.78 20.25 401.82 23.14 409.44 31.6L428.39 14.54C413.71 -1.77 390.5 -7.34 370.01 0.52C349.52 8.38 336 28.06 336 50C336 71.94 349.52 91.62 370.01 99.48C390.5 107.34 413.71 101.77 428.39 85.46ZM544.39 50C544.39 20.73 520.66 -3 491.39 -3C462.12 -3 438.39 20.73 438.39 50C438.39 79.27 462.12 103 491.39 103C520.66 103 544.39 79.27 544.39 50ZM518.89 50C518.89 65.19 506.57 77.5 491.39 77.5C476.2 77.5 463.89 65.19 463.89 50C463.89 34.81 476.2 22.5 491.39 22.5C506.57 22.5 518.89 34.81 518.89 50ZM520.89 0V100H544.89V0H520.89ZM662.89 50C662.89 20.73 639.16 -3 609.89 -3C580.62 -3 556.89 20.73 556.89 50C556.89 79.27 580.62 103 609.89 103C639.16 103 662.89 79.27 662.89 50ZM637.39 50C637.39 65.19 625.07 77.5 609.89 77.5C594.7 77.5 582.39 65.19 582.39 50C582.39 34.81 594.7 22.5 609.89 22.5C625.07 22.5 637.39 34.81 637.39 50ZM639.39 -42V100H663.39V-42H639.39ZM767.78 85.46 748.83 68.4C739.96 78.25 725.33 80.38 714.02 73.45C702.72 66.53 697.96 52.53 702.71 40.15C707.46 27.78 720.36 20.55 733.39 22.96C746.43 25.38 755.89 36.74 755.89 50H781.39C781.39 24.45 763.16 2.54 738.04 -2.11C712.93 -6.77 688.06 7.16 678.91 31.01C669.75 54.86 678.91 81.85 700.7 95.19C722.48 108.54 750.68 104.45 767.78 85.46ZM698.89 36.5V57.5H780.86C781.86 50.49 781.44 43.35 779.64 36.5H698.89Z"></path></svg></a>
+    <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Fairness</a><a href="#">Creators</a><a href="#">Terms</a><a href="#">Status</a></nav>
+    <p>Devnet · randomness by MagicBlock VRF · loot escrowed on Solana · © 2026 lootcade.fun</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

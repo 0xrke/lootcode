@@ -1,0 +1,113 @@
+{
+  "series": "Капсульные зверята",
+  "prizes": [
+    {
+      "id": "toast-bunny",
+      "name": "Тостозайка",
+      "rarity": "common",
+      "description": "Тёплый, хрустящий и всегда готов к завтраку.",
+      "image": "assets/prizes/toast-bunny.webp",
+      "thumb": "assets/prizes/toast-bunny-thumb.webp",
+      "model": "assets/prizes/toast-bunny.glb"
+    },
+    {
+      "id": "cloud-sheep",
+      "name": "Тучка-овечка",
+      "rarity": "common",
+      "description": "Пасётся на небе и иногда роняет одну капельку.",
+      "image": "assets/prizes/cloud-sheep.webp",
+      "thumb": "assets/prizes/cloud-sheep-thumb.webp",
+      "model": "assets/prizes/cloud-sheep.glb"
+    },
+    {
+      "id": "mochi-cat",
+      "name": "Моти-кот",
+      "rarity": "common",
+      "description": "Мягкий, как рисовое пирожное, и такой же сладкий.",
+      "image": "assets/prizes/mochi-cat.webp",
+      "thumb": "assets/prizes/mochi-cat-thumb.webp",
+      "model": "assets/prizes/mochi-cat.glb"
+    },
+    {
+      "id": "sprout-frog",
+      "name": "Лягушонок-росток",
+      "rarity": "common",
+      "description": "Поливайте его по утрам — и росток станет деревом.",
+      "image": "assets/prizes/sprout-frog.webp",
+      "thumb": "assets/prizes/sprout-frog-thumb.webp",
+      "model": "assets/prizes/sprout-frog.glb"
+    },
+    {
+      "id": "acorn-hedgehog",
+      "name": "Ёжик-жёлудь",
+      "rarity": "common",
+      "description": "Носит шляпку от жёлудя, а второй жёлудь прячет на зиму.",
+      "image": "assets/prizes/acorn-hedgehog.webp",
+      "thumb": "assets/prizes/acorn-hedgehog-thumb.webp",
+      "model": "assets/prizes/acorn-hedgehog.glb"
+    },
+    {
+      "id": "astro-hamster",
+      "name": "Хомонавт",
+      "rarity": "rare",
+      "description": "Первый хомяк на Луне: щёки набиты звёздной пылью.",
+      "image": "assets/prizes/astro-hamster.webp",
+      "thumb": "assets/prizes/astro-hamster-thumb.webp",
+      "model": "assets/prizes/astro-hamster.glb"
+    },
+    {
+      "id": "rain-duck",
+      "name": "Утёнок-дождевик",
+      "rarity": "rare",
+      "description": "Ждёт дождя, чтобы наконец раскрыть свой зонтик.",
+      "image": "assets/prizes/rain-duck.webp",
+      "thumb": "assets/prizes/rain-duck-thumb.webp",
+      "model": "assets/prizes/rain-duck.glb"
+    },
+    {
+      "id": "sushi-seal",
+      "name": "Тюлень-суши",
+      "rarity": "rare",
+      "description": "Обнимает свой нигири и делает вид, что это подушка.",
+      "image": "assets/prizes/sushi-seal.webp",
+      "thumb": "assets/prizes/sushi-seal-thumb.webp",
+      "model": "assets/prizes/sushi-seal.glb"
+    },
+    {
+      "id": "boba-panda",
+      "name": "Бабл-панда",
+      "rarity": "rare",
+      "description": "Пьёт чай с шариками только через розовую трубочку.",
+      "image": "assets/prizes/boba-panda.webp",
+      "thumb": "assets/prizes/boba-panda-thumb.webp",
+      "model": "assets/prizes/boba-panda.glb"
+    },
+    {
+      "id": "nebula-fox",
+      "name": "Небула-лис",
+      "rarity": "epic",
+      "description": "В его пушистом хвосте помещается целая галактика.",
+      "image": "assets/prizes/nebula-fox.webp",
+      "thumb": "assets/prizes/nebula-fox-thumb.webp",
+      "model": "assets/prizes/nebula-fox.glb"
+    },
+    {
+      "id": "thunder-axolotl",
+      "name": "Грозовой аксолотль",
+      "rarity": "epic",
+      "description": "Заряжен на сто процентов и немного искрит от радости.",
+      "image": "assets/prizes/thunder-axolotl.webp",
+      "thumb": "assets/prizes/thunder-axolotl-thumb.webp",
+      "model": "assets/prizes/thunder-axolotl.glb"
+    },
+    {
+      "id": "star-dragon",
+      "name": "Звёздный дракончик",
+      "rarity": "legendary",
+      "description": "Хранитель золотой звезды. Говорят, приносит удачу!",
+      "image": "assets/prizes/star-dragon.webp",
+      "thumb": "assets/prizes/star-dragon-thumb.webp",
+      "model": "assets/prizes/star-dragon.glb"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# pnpm >= 10 blocks dependency build scripts by default; esbuild (tsx) needs its postinstall,
+# bufferutil/utf-8-validate are optional native accelerators for ws and can stay disabled.
+allowBuilds:
+  esbuild: true
+  bufferutil: false
+  utf-8-validate: false

@@ -1,0 +1,23 @@
+skip_local_validator = true
+
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+vrf_spike = "2oN1YEuc4KtWewkcSfGjAcQsxnTBq5BPze8nckALsnf1"
+
+[programs.localnet]
+vrf_spike = "2oN1YEuc4KtWewkcSfGjAcQsxnTBq5BPze8nckALsnf1"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "echo 'run client/run.ts instead'"
+
+[hooks]

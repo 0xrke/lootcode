@@ -1,0 +1,17 @@
+{
+  "name": "er-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "spike": "tsx client/run.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0"
+  }
+}

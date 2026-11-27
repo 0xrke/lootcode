@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lootcade — Neon Spotlight · Explore</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+.lc-root{--bg:#0C0914;--s1:#15101F;--s2:#1D1729;--s3:#282139;--tx:#F8F4FF;--tx2:#C7BEDD;--tx3:#A89EC4;--pink:#FF3D9A;--pinkt:#FF6CB4;--pinkf:#D81B78;--cyan:#2BE4FF;--amber:#FFB547;--leg:#FFB547;--epic:#FF6EC7;--rare:#3FE0FF;--com:#D3CBEA;--capsule:#FF3B8D;--cream:#FFF1DE;
+  background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased}
+.lc-root *{box-sizing:border-box}
+:where(.lc-root) a{color:inherit;text-decoration:none}
+:where(.lc-root) :is(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+:where(.lc-root) :is(ul,ol){list-style:none}
+.lc-root button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 80px;position:relative}
+.d{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.ic{width:20px;height:20px;flex:none}
+.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* machine light colours */
+.m1{--c:#FF4A63}.m2{--c:#8E6BFF}.m3{--c:#A6E36B}.m4{--c:#FF8A2A}.m5{--c:#FF8FD6}.m6{--c:#4C83FF}.m7{--c:#4FF2C6}.m8{--c:#FFC94A}
+
+/* buttons */
+.btn-p{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border-radius:999px;background:var(--pinkf);color:#fff;font-size:18px;font-weight:800;letter-spacing:-.005em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,61,154,.55),0 10px 36px rgba(255,61,154,.42),0 0 72px rgba(255,61,154,.22)}
+.btn-p .ic{width:22px;height:22px}
+.btn-q{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:var(--s2);color:var(--tx);font-size:15px;font-weight:700}
+.lnk{display:inline-flex;align-items:center;gap:8px;height:48px;font-size:16px;font-weight:700;color:var(--tx)}
+.lnk .ic{width:18px;height:18px;color:var(--tx2)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(43,228,255,.16),0 0 12px rgba(43,228,255,.8);flex:none}
+
+/* header */
+.hdr .wrap{display:flex;align-items:center;height:88px;gap:48px}
+/* L12 Gacha Ball lockup: ball 30 px, x-height 20 px, stems ~4.9 px (same weight as the old 30 px wordmark); lifted 2 px so its x-height centres on the nav labels and its ink centroid sits on the 44 px row centre */
+.logo{display:flex;align-items:center;flex:none;height:44px;border-radius:12px}
+.logo:focus-visible{outline-offset:6px}
+.lockup{display:block;width:197.3px;height:30px;position:relative;top:-2px}
+.lk-b{fill:var(--capsule)}.lk-l{fill:var(--cream)}.lk-m{fill:var(--tx2)}
+/* Windows High Contrast: fills set through custom properties are not forced, so the logo falls back to the one-colour mark */
+@media (forced-colors:active){.lk-b,.lk-l,.lk-m{fill:LinkText} }
+.nav{display:flex;gap:4px;flex:1}
+.nav a{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;color:var(--tx2)}
+.nav a.on{background:var(--s2);color:var(--tx)}
+
+/* hero */
+.hero{position:relative;max-width:1440px;height:704px;margin:0 auto}
+.hero-art{position:absolute;top:0;right:0;width:840px;height:704px;overflow:hidden}
+.hero-art img{position:absolute;left:-316px;top:-50px;width:1393px;height:783px;display:block}
+.hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0,rgba(12,9,20,.8) 50px,rgba(12,9,20,0) 180px),linear-gradient(0deg,var(--bg) 0,rgba(12,9,20,0) 110px),linear-gradient(180deg,var(--bg) 0,rgba(12,9,20,0) 90px)}
+.hero-copy{position:absolute;left:80px;top:104px;width:600px;z-index:2}
+.kicker{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--tx2)}
+.kicker b{color:var(--tx);font-weight:700}
+.hero h1{margin-top:28px;font-size:92px;line-height:.95;font-weight:800;letter-spacing:-.024em}
+.hero h1 span{color:var(--pinkt)}
+.lede{margin-top:28px;max-width:500px;font-size:20px;line-height:1.5;color:var(--tx2)}
+.ctas{display:flex;align-items:center;gap:32px;margin-top:40px}
+.stats{display:flex;gap:40px;margin-top:56px}
+.stats li{display:flex;flex-direction:column;gap:2px}
+.stats b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.stats span{font-size:14px;color:var(--tx2)}
+
+/* delight: win toast */
+.toast{position:absolute;left:1116px;top:316px;z-index:3;display:flex;align-items:center;gap:14px;width:244px;padding:12px 18px 12px 12px;border-radius:22px;background:rgba(29,23,41,.94);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)} }
+.t-art{position:relative;width:60px;height:60px;border-radius:18px;background:radial-gradient(circle at 50% 60%,rgba(63,224,255,.34),rgba(63,224,255,.06) 70%);flex:none}
+.t-art::after{content:"";position:absolute;inset:4px;background:url(../shared/prizes/rain-duck.webp) center/contain no-repeat}
+.t-top{font-size:15px;font-weight:700;line-height:1.3}
+.t-top em{font-style:normal;color:var(--rare)}
+.t-sub{margin-top:2px;font-size:13px;color:var(--tx2);line-height:1.35}
+
+/* explore */
+.explore{padding-top:56px}
+.ex-head{display:flex;align-items:baseline;gap:20px}
+.ex-head h2{font-size:44px;font-weight:800;line-height:1.05}
+.ex-head p{font-size:16px;color:var(--tx2)}
+.filters{display:flex;align-items:center;gap:12px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--s1);font-size:15px;font-weight:600;color:var(--tx2)}
+.chip span{color:var(--tx3);font-weight:600}
+.chip.on{background:var(--tx);color:#140F1E}
+.chip.on span{color:#5A5170}
+.gap{width:20px}
+.seg{display:flex;margin-left:auto;padding:4px;border-radius:999px;background:var(--s1)}
+.seg a{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;color:var(--tx2)}
+.seg a.on{background:var(--s3);color:var(--tx)}
+
+/* grid + card */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 32px;margin-top:40px}
+.card{display:block;min-width:0}
+.shot{position:relative;height:540px;border-radius:24px;overflow:hidden;background:#140D20}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:rgba(12,9,20,.8);font-size:14px;font-weight:700;color:var(--tx)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--bc,#fff)}
+.badge.hot{--bc:var(--pink)}.badge.new{--bc:#A6E36B}.badge.amber{--bc:var(--amber)}
+.badge.livex i{background:var(--cyan);box-shadow:0 0 10px rgba(43,228,255,.9)}
+.c-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:20px}
+.c-row h3{font-family:'Bricolage Grotesque',sans-serif;font-size:27px;font-weight:700;letter-spacing:-.015em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-size:18px;font-weight:800;white-space:nowrap}
+.price small{font-size:14px;font-weight:600;color:var(--tx3)}
+.facts{margin-top:4px;font-size:15px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facts b{color:var(--tx);font-weight:700}
+.meter{display:flex;align-items:center;gap:16px;margin-top:16px}
+.bar{flex:1;height:4px;border-radius:4px;background:#2B2340;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.left{font-size:14px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.left b{color:var(--tx);font-weight:700}
+.card.out .shot img{filter:grayscale(1) brightness(.75)}
+.card.out .shot::after{content:"";position:absolute;inset:0;background:rgba(12,9,20,.56)}
+.card.out .badge{z-index:2}
+.out-mid{position:absolute;left:0;right:0;top:232px;text-align:center;z-index:2}
+.out-mid p{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.out-mid span{display:block;margin-top:4px;font-size:15px;color:var(--tx2)}
+.more{display:flex;justify-content:center;margin-top:64px}
+
+/* create band */
+.create{padding-top:120px}
+.band{position:relative;height:480px;border-radius:32px;background:var(--s1);overflow:hidden}
+.band-copy{position:absolute;left:72px;top:72px;width:560px;z-index:2}
+.band-copy .eyebrow{font-size:15px;font-weight:700;color:var(--pinkt)}
+.band h2{margin-top:16px;font-size:60px;line-height:1;font-weight:800;letter-spacing:-.028em}
+.band-copy>p{margin-top:20px;font-size:19px;color:var(--tx2);max-width:500px}
+.band .ctas{margin-top:40px}
+.band-art{position:absolute;right:0;top:0;width:640px;height:480px;overflow:hidden}
+.band-art img{position:absolute;left:0;top:-228px;width:640px;height:853px;display:block}
+.band-art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--s1) 0,rgba(21,16,31,.7) 70px,rgba(21,16,31,0) 240px)}
+.pick{position:absolute;right:40px;top:104px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;width:56px;padding:14px 0;border-radius:999px;background:var(--s2);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.sw{width:28px;height:28px;border-radius:50%;flex:none}
+.k1{background:#E8233F}.k2{background:#F7B6D8}.k3{background:#9DBB7C}.k4{background:#FF8A2A}.k5{background:#7FE3C8}.k6{background:#2F4FD8}
+.sw.on{box-shadow:0 0 0 3px var(--s2),0 0 0 5px var(--tx)}
+.pick-k{position:absolute;right:40px;top:72px;width:56px;z-index:2;text-align:center;font-size:13px;font-weight:700;color:var(--tx2)}
+
+/* footer */
+.ftr{margin-top:120px;border-top:1px solid #221B30}
+.ftr .wrap{display:flex;align-items:center;gap:40px;height:104px}
+/* footer sign-off: one-colour lockup in --tx2; at a 24 px ball the kit's small cut (favicon.svg) replaces the master ball */
+.ftr .lockup{width:157.9px;height:24px;top:-1px}
+.ftr nav{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--tx2)}
+.ftr p{margin-left:auto;font-size:14px;color:var(--tx3)}
+</style>
+</head>
+<body>
+<div class="lc-root">
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="home.html"><svg class="lockup" viewBox="-192 -45 973.39 148" role="img" aria-label="lootcade"><path class="lk-b" d="M-189.84 11.12Q-192 19.81 -192 29Q-192 59.65 -170.33 81.33Q-148.65 103 -118 103Q-98.4 103 -81.47 93.37Q-70.9 87.36 -62.99 78.54Q-62.5 78 -62.13 77.37Q-61.76 76.75 -61.52 76.06Q-61.28 75.37 -61.17 74.65Q-61.07 73.93 -61.11 73.2Q-61.15 72.47 -61.33 71.77Q-61.51 71.06 -61.82 70.4Q-62.14 69.75 -62.58 69.16Q-63.01 68.58 -63.55 68.09Q-65.15 66.66 -67.27 66.3Q-74.19 65.14 -81.01 63.48Q-93.02 60.57 -104.57 56.18Q-116.12 51.79 -127.03 45.99Q-137.94 40.19 -148.04 33.07Q-158.14 25.95 -167.27 17.62Q-172.46 12.89 -177.29 7.8Q-177.79 7.27 -178.39 6.85Q-178.99 6.43 -179.65 6.14Q-180.32 5.84 -181.03 5.68Q-181.74 5.52 -182.47 5.5Q-183.2 5.49 -183.91 5.61Q-184.63 5.73 -185.31 5.99Q-185.99 6.26 -186.61 6.65Q-187.23 7.04 -187.75 7.54Q-189.32 9.02 -189.84 11.12Z"></path><path class="lk-l" d="M-44 29Q-44 -1.65 -65.67 -23.33Q-87.35 -45 -118 -45Q-137.63 -45 -154.58 -35.34Q-168.46 -27.44 -177.73 -14.71Q-178.47 -13.7 -178.83 -12.5Q-179.19 -11.31 -179.15 -10.06Q-179.1 -8.81 -178.64 -7.65Q-178.18 -6.48 -177.37 -5.54Q-169.84 3.26 -161.29 11.06Q-152.57 19.01 -142.92 25.81Q-133.28 32.61 -122.86 38.15Q-112.45 43.69 -101.42 47.88Q-90.39 52.07 -78.92 54.85Q-67.66 57.58 -56.16 58.91Q-54.92 59.05 -53.7 58.78Q-52.48 58.51 -51.41 57.85Q-50.35 57.19 -49.56 56.22Q-48.78 55.25 -48.35 54.08Q-44 42.04 -44 29ZM-157.61 -14.99Q-138.03 -32.63 -111.81 -29.88Q-110.64 -29.75 -109.61 -29.19Q-108.57 -28.63 -107.83 -27.71Q-107.09 -26.8 -106.75 -25.67Q-106.42 -24.54 -106.54 -23.37Q-106.67 -22.2 -107.23 -21.16Q-107.79 -20.13 -108.71 -19.39Q-109.62 -18.65 -110.75 -18.31Q-111.88 -17.98 -113.05 -18.1Q-134.02 -20.3 -149.69 -6.2Q-150.57 -5.41 -151.68 -5.01Q-152.79 -4.62 -153.96 -4.68Q-155.14 -4.74 -156.2 -5.25Q-157.26 -5.76 -158.05 -6.63Q-158.84 -7.51 -159.23 -8.62Q-159.62 -9.73 -159.56 -10.9Q-159.5 -12.08 -158.99 -13.14Q-158.49 -14.21 -157.61 -14.99ZM0 -42V100H24V-42H0ZM143 50C143 20.73 119.27 -3 90 -3C60.73 -3 37 20.73 37 50C37 79.27 60.73 103 90 103C119.27 103 143 79.27 143 50ZM117.5 50C117.5 65.19 105.19 77.5 90 77.5C74.81 77.5 62.5 65.19 62.5 50C62.5 34.81 74.81 22.5 90 22.5C105.19 22.5 117.5 34.81 117.5 50ZM259 50C259 20.73 235.27 -3 206 -3C176.73 -3 153 20.73 153 50C153 79.27 176.73 103 206 103C235.27 103 259 79.27 259 50ZM233.5 50C233.5 65.19 221.19 77.5 206 77.5C190.81 77.5 178.5 65.19 178.5 50C178.5 34.81 190.81 22.5 206 22.5C221.19 22.5 233.5 34.81 233.5 50ZM281 -22V100H305V-22H281ZM266 0V21H326V0H266ZM428.39 85.46 409.44 68.4C401.82 76.86 389.78 79.75 379.15 75.67C368.52 71.59 361.5 61.39 361.5 50C361.5 38.61 368.52 28.41 379.15 24.33C389.78 20.25 401.82 23.14 409.44 31.6L428.39 14.54C413.71 -1.77 390.5 -7.34 370.01 0.52C349.52 8.38 336 28.06 336 50C336 71.94 349.52 91.62 370.01 99.48C390.5 107.34 413.71 101.77 428.39 85.46ZM544.39 50C544.39 20.73 520.66 -3 491.39 -3C462.12 -3 438.39 20.73 438.39 50C438.39 79.27 462.12 103 491.39 103C520.66 103 544.39 79.27 544.39 50ZM518.89 50C518.89 65.19 506.57 77.5 491.39 77.5C476.2 77.5 463.89 65.19 463.89 50C463.89 34.81 476.2 22.5 491.39 22.5C506.57 22.5 518.89 34.81 518.89 50ZM520.89 0V100H544.89V0H520.89ZM662.89 50C662.89 20.73 639.16 -3 609.89 -3C580.62 -3 556.89 20.73 556.89 50C556.89 79.27 580.62 103 609.89 103C639.16 103 662.89 79.27 662.89 50ZM637.39 50C637.39 65.19 625.07 77.5 609.89 77.5C594.7 77.5 582.39 65.19 582.39 50C582.39 34.81 594.7 22.5 609.89 22.5C625.07 22.5 637.39 34.81 637.39 50ZM639.39 -42V100H663.39V-42H639.39ZM767.78 85.46 748.83 68.4C739.96 78.25 725.33 80.38 714.02 73.45C702.72 66.53 697.96 52.53 702.71 40.15C707.46 27.78 720.36 20.55 733.39 22.96C746.43 25.38 755.89 36.74 755.89 50H781.39C781.39 24.45 763.16 2.54 738.04 -2.11C712.93 -6.77 688.06 7.16 678.91 31.01C669.75 54.86 678.91 81.85 700.7 95.19C722.48 108.54 750.68 104.45 767.78 85.46ZM698.89 36.5V57.5H780.86C781.86 50.49 781.44 43.35 779.64 36.5H698.89Z"></path></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a class="on" href="home.html">Explore</a>
+      <a href="#">Create machine</a>
+      <a href="#">My machines</a>
+      <a href="#">Activity</a>
+    </nav>
+    <a class="btn-q" href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M4 7.5C4 6.1 5.1 5 6.5 5H18v3"></path><path class="i" d="M4 7.5V17c0 1.1.9 2 2 2h13c.6 0 1-.4 1-1V9c0-.6-.4-1-1-1H6.5C5.1 8 4 7.4 4 7.5z"></path><path class="i" d="M16 13.5h.01"></path></svg>Connect wallet</a>
+  </div>
+</header>
+
+<section class="hero" aria-label="Featured machine">
+  <div class="hero-art"><img src="img/hero.jpg" alt="Cherry Pop, a candy-red gacha machine full of rainbow capsules, glowing under pink and cyan light"></div>
+  <div class="hero-copy">
+    <p class="kicker"><span class="live"></span><span>Hot right now · <b>Cherry Pop</b> by @mochi.sol</span></p>
+    <h1 class="d">Pop a capsule.<br><span>Keep the loot.</span></h1>
+    <p class="lede">Little gacha and claw machines stocked with real tokens and NFTs, locked in an on-chain vault before the first coin drops.</p>
+    <div class="ctas">
+      <a class="btn-p" href="machine.html">Pull Cherry Pop · 1 USDC<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a class="lnk" href="#">How odds work<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M9 6l6 6-6 6"></path></svg></a>
+    </div>
+    <ul class="stats">
+      <li><b>312</b><span>machines live</span></li>
+      <li><b>18,402</b><span>pulls in 24h</span></li>
+      <li><b>96,310</b><span>USDC in vaults</span></li>
+    </ul>
+  </div>
+  <div class="toast" aria-label="Latest win">
+    <span class="t-art" aria-hidden="true"></span>
+    <div>
+      <p class="t-top">@kenji got a <em>Rare!</em></p>
+      <p class="t-sub">Rain Duck · 3m ago</p>
+    </div>
+  </div>
+</section>
+
+<section class="explore" aria-label="Machines">
+  <div class="wrap">
+    <div class="ex-head"><h2 class="d">Pick a machine</h2><p>Odds update live as each box drains.</p></div>
+    <div class="filters">
+      <a class="chip on" href="#">All <span>312</span></a>
+      <a class="chip" href="#">Gacha <span>174</span></a>
+      <a class="chip" href="#">Claw <span>138</span></a>
+      <span class="gap"></span>
+      <a class="chip" href="#">Tokens</a>
+      <a class="chip" href="#">NFTs</a>
+      <nav class="seg" aria-label="Sort">
+        <a class="on" href="#">Trending</a>
+        <a href="#">New</a>
+        <a href="#">Almost gone</a>
+        <a href="#">Best EV</a>
+      </nav>
+    </div>
+
+    <div class="grid">
+      <a class="card m1" href="machine.html">
+        <div class="shot"><img src="img/m1.jpg" alt="Cherry Pop gacha machine"><span class="badge hot"><i></i>Hot</span></div>
+        <div class="c-row"><h3>Cherry Pop</h3><span class="price">1 USDC <small>/ pull</small></span></div>
+        <p class="facts">Gacha · top prize <b>50 USDC</b> · @mochi.sol</p>
+        <div class="meter"><span class="bar"><i style="width:71%"></i></span><span class="left"><b>142</b> / 200 left</span></div>
+      </a>
+      <a class="card m2" href="#">
+        <div class="shot"><img src="img/m2.jpg" alt="Midnight Grab claw machine"><span class="badge livex"><i></i>4 playing</span></div>
+        <div class="c-row"><h3>Midnight Grab</h3><span class="price">2 USDC <small>/ play</small></span></div>
+        <p class="facts">Claw · top prize <b>150 USDC</b> · @nightowl</p>
+        <div class="meter"><span class="bar"><i style="width:67.8%"></i></span><span class="left"><b>61</b> / 90 left</span></div>
+      </a>
+      <a class="card m3" href="#">
+        <div class="shot"><img src="img/m3.jpg" alt="Matcha Mini gacha machine"><span class="badge new"><i></i>New</span></div>
+        <div class="c-row"><h3>Matcha Mini</h3><span class="price">0.25 USDC <small>/ pull</small></span></div>
+        <p class="facts">Gacha · top prize <b>Nebula Fox NFT</b> · @kyoto.sol</p>
+        <div class="meter"><span class="bar"><i style="width:77.6%"></i></span><span class="left"><b>388</b> / 500 left</span></div>
+      </a>
+      <a class="card m4" href="#">
+        <div class="shot"><img src="img/m4.jpg" alt="Tangerine Tower claw machine"></div>
+        <div class="c-row"><h3>Tangerine Tower</h3><span class="price">5 USDC <small>/ play</small></span></div>
+        <p class="facts">Claw · top prize <b>250 USDC</b> · @sunny</p>
+        <div class="meter"><span class="bar"><i style="width:57.5%"></i></span><span class="left"><b>23</b> / 40 left</span></div>
+      </a>
+      <a class="card m5" href="#">
+        <div class="shot"><img src="img/m5.jpg" alt="Bubblegum Cloud gacha machine"></div>
+        <div class="c-row"><h3>Bubblegum Cloud</h3><span class="price">0.5 USDC <small>/ pull</small></span></div>
+        <p class="facts">Gacha · top prize <b>Star Dragon NFT</b> · @pinkmilk</p>
+        <div class="meter"><span class="bar"><i style="width:51.3%"></i></span><span class="left"><b>77</b> / 150 left</span></div>
+      </a>
+      <a class="card m6" href="#">
+        <div class="shot"><img src="img/m6.jpg" alt="Blue Chip claw machine"><span class="badge amber"><i></i>Almost gone</span></div>
+        <div class="c-row"><h3>Blue Chip</h3><span class="price">10 USDC <small>/ play</small></span></div>
+        <p class="facts">Claw · top prize <b>Star Dragon 1/1</b> · @whale.sol</p>
+        <div class="meter"><span class="bar"><i style="width:33.3%"></i></span><span class="left"><b>8</b> / 24 left</span></div>
+      </a>
+      <a class="card m7" href="#">
+        <div class="shot"><img src="img/m7.jpg" alt="Mint Condition mini claw machine"></div>
+        <div class="c-row"><h3>Mint Condition</h3><span class="price">0.5 USDC <small>/ play</small></span></div>
+        <p class="facts">Claw · top prize <b>1,000,000 BONK</b> · @fresh</p>
+        <div class="meter"><span class="bar"><i style="width:70%"></i></span><span class="left"><b>210</b> / 300 left</span></div>
+      </a>
+      <a class="card m8" href="#">
+        <div class="shot"><img src="img/m8.jpg" alt="Gold Rush gacha machine"><span class="badge amber"><i></i>Last 9 · EV 4.8×</span></div>
+        <div class="c-row"><h3>Gold Rush</h3><span class="price">25 USDC <small>/ pull</small></span></div>
+        <p class="facts">Gacha · top prize <b>1,000 USDC</b> · @goldfinger</p>
+        <div class="meter"><span class="bar"><i style="width:11.3%"></i></span><span class="left"><b>9</b> / 80 left</span></div>
+      </a>
+      <a class="card m1 out" href="#">
+        <div class="shot"><img src="img/m1.jpg" alt="Cherry Pop run 1, sold out, lights off"><span class="badge"><i></i>Sold out</span>
+          <div class="out-mid"><p>All popped</p><span>200 capsules in 6 days</span></div></div>
+        <div class="c-row"><h3>Cherry Pop · run 1</h3><span class="price">1 USDC <small>/ pull</small></span></div>
+        <p class="facts">Gacha · jackpot won by <b>@kenji</b> · @mochi.sol</p>
+        <div class="meter"><span class="bar"><i style="width:0%"></i></span><span class="left"><b>0</b> / 200 left</span></div>
+      </a>
+    </div>
+    <div class="more"><a class="btn-q" href="#">Show all 312 machines</a></div>
+  </div>
+</section>
+
+<section class="create" aria-label="Create a machine">
+  <div class="wrap">
+    <div class="band">
+      <div class="band-copy">
+        <p class="eyebrow">For creators</p>
+        <h2 class="d">Build your own machine.</h2>
+        <p>Pick a body, stock it with tokens or NFTs, set the price. Every coin that goes in is yours.</p>
+        <div class="ctas">
+          <a class="btn-p" href="#">Create a machine<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 5v14M5 12h14"></path></svg></a>
+          <a class="lnk" href="#">Creator guide<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M9 6l6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+      <div class="band-art">
+        <img src="img/m3.jpg" alt="Matcha Mini, an example of a creator-built gacha">
+        <p class="pick-k">Body</p>
+        <div class="pick" aria-label="Body colour: Matcha">
+          <span class="sw k1"></span>
+          <span class="sw k2"></span>
+          <span class="sw on k3"></span>
+          <span class="sw k4"></span>
+          <span class="sw k5"></span>
+          <span class="sw k6"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a class="logo" href="home.html"><svg class="lockup" viewBox="-192 -45 973.39 148" role="img" aria-label="lootcade"><g transform="translate(-192 -45) scale(1.48)"><path class="lk-m" d="M1.02 39.87Q0 44.83 0 50Q0 70.71 14.64 85.36Q29.29 100 50 100Q62.79 100 73.95 93.9Q80.62 90.25 85.8 84.93Q86.49 84.22 86.86 83.3Q87.23 82.37 87.22 81.38Q87.2 80.38 86.81 79.47Q86.42 78.56 85.7 77.86Q84.6 76.79 83.08 76.52Q78.83 75.78 74.64 74.76Q66.43 72.77 58.54 69.77Q50.65 66.77 43.19 62.8Q35.74 58.84 28.84 53.97Q21.94 49.11 15.7 43.42Q12.51 40.51 9.52 37.41Q8.83 36.69 7.91 36.29Q7 35.9 6.01 35.88Q5.01 35.86 4.09 36.22Q3.16 36.59 2.45 37.28Q1.33 38.35 1.02 39.87Z"></path><path class="lk-m" d="M100 50Q100 29.29 85.36 14.64Q70.71 -0 50 -0Q37.16 0 25.98 6.14Q16.94 11.1 10.67 19.11Q10.14 19.79 9.87 20.61Q9.59 21.43 9.61 22.3Q9.63 23.16 9.94 23.97Q10.24 24.78 10.8 25.43L10.83 25.47Q15.94 31.46 21.76 36.77Q27.58 42.08 34.02 46.62Q40.46 51.16 47.42 54.86Q54.37 58.55 61.74 61.35Q69.1 64.15 76.76 66.01Q84.41 67.87 92.24 68.75L92.29 68.76Q93.15 68.85 93.99 68.66Q94.84 68.46 95.56 67.99Q96.29 67.52 96.82 66.83Q97.34 66.15 97.61 65.33Q100 57.92 100 50ZM24.76 17.69Q35.88 9 50 9Q51.19 9 52.3 9.46Q53.4 9.91 54.24 10.76Q55.09 11.6 55.54 12.7Q56 13.81 56 15Q56 16.19 55.54 17.3Q55.09 18.4 54.24 19.24Q53.4 20.09 52.3 20.54Q51.19 21 50 21Q40.01 21 32.15 27.15Q31.21 27.88 30.06 28.2Q28.91 28.52 27.72 28.37Q26.54 28.23 25.5 27.64Q24.46 27.05 23.72 26.11Q22.99 25.17 22.67 24.02Q22.35 22.87 22.5 21.69Q22.64 20.5 23.23 19.47Q23.82 18.43 24.76 17.69Z"></path></g><path class="lk-m" d="M0 -42V100H24V-42H0ZM143 50C143 20.73 119.27 -3 90 -3C60.73 -3 37 20.73 37 50C37 79.27 60.73 103 90 103C119.27 103 143 79.27 143 50ZM117.5 50C117.5 65.19 105.19 77.5 90 77.5C74.81 77.5 62.5 65.19 62.5 50C62.5 34.81 74.81 22.5 90 22.5C105.19 22.5 117.5 34.81 117.5 50ZM259 50C259 20.73 235.27 -3 206 -3C176.73 -3 153 20.73 153 50C153 79.27 176.73 103 206 103C235.27 103 259 79.27 259 50ZM233.5 50C233.5 65.19 221.19 77.5 206 77.5C190.81 77.5 178.5 65.19 178.5 50C178.5 34.81 190.81 22.5 206 22.5C221.19 22.5 233.5 34.81 233.5 50ZM281 -22V100H305V-22H281ZM266 0V21H326V0H266ZM428.39 85.46 409.44 68.4C401.82 76.86 389.78 79.75 379.15 75.67C368.52 71.59 361.5 61.39 361.5 50C361.5 38.61 368.52 28.41 379.15 24.33C389.78 20.25 401.82 23.14 409.44 31.6L428.39 14.54C413.71 -1.77 390.5 -7.34 370.01 0.52C349.52 8.38 336 28.06 336 50C336 71.94 349.52 91.62 370.01 99.48C390.5 107.34 413.71 101.77 428.39 85.46ZM544.39 50C544.39 20.73 520.66 -3 491.39 -3C462.12 -3 438.39 20.73 438.39 50C438.39 79.27 462.12 103 491.39 103C520.66 103 544.39 79.27 544.39 50ZM518.89 50C518.89 65.19 506.57 77.5 491.39 77.5C476.2 77.5 463.89 65.19 463.89 50C463.89 34.81 476.2 22.5 491.39 22.5C506.57 22.5 518.89 34.81 518.89 50ZM520.89 0V100H544.89V0H520.89ZM662.89 50C662.89 20.73 639.16 -3 609.89 -3C580.62 -3 556.89 20.73 556.89 50C556.89 79.27 580.62 103 609.89 103C639.16 103 662.89 79.27 662.89 50ZM637.39 50C637.39 65.19 625.07 77.5 609.89 77.5C594.7 77.5 582.39 65.19 582.39 50C582.39 34.81 594.7 22.5 609.89 22.5C625.07 22.5 637.39 34.81 637.39 50ZM639.39 -42V100H663.39V-42H639.39ZM767.78 85.46 748.83 68.4C739.96 78.25 725.33 80.38 714.02 73.45C702.72 66.53 697.96 52.53 702.71 40.15C707.46 27.78 720.36 20.55 733.39 22.96C746.43 25.38 755.89 36.74 755.89 50H781.39C781.39 24.45 763.16 2.54 738.04 -2.11C712.93 -6.77 688.06 7.16 678.91 31.01C669.75 54.86 678.91 81.85 700.7 95.19C722.48 108.54 750.68 104.45 767.78 85.46ZM698.89 36.5V57.5H780.86C781.86 50.49 781.44 43.35 779.64 36.5H698.89Z"></path></svg></a>
+    <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Fairness</a><a href="#">Creators</a><a href="#">Terms</a><a href="#">Status</a></nav>
+    <p>Devnet · randomness by MagicBlock VRF · loot escrowed on Solana · © 2026 lootcade.fun</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

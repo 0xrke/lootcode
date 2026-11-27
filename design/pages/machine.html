@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lootcade — Neon Spotlight · Cherry Pop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+.lc-root{--bg:#0C0914;--s1:#15101F;--s2:#1D1729;--s3:#282139;--tx:#F8F4FF;--tx2:#C7BEDD;--tx3:#A89EC4;--pink:#FF3D9A;--pinkt:#FF6CB4;--pinkf:#D81B78;--cyan:#2BE4FF;--amber:#FFB547;--leg:#FFB547;--epic:#FF6EC7;--rare:#3FE0FF;--com:#D3CBEA;--capsule:#FF3B8D;--cream:#FFF1DE;--c:#FF4A63;
+  background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased}
+.lc-root *{box-sizing:border-box}
+:where(.lc-root) a{color:inherit;text-decoration:none}
+:where(.lc-root) :is(h1,h2,h3,p,ul,ol){margin:0;padding:0}
+:where(.lc-root) :is(ul,ol){list-style:none}
+.lc-root button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 80px;position:relative}
+.d{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.ic{width:20px;height:20px;flex:none}
+.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(43,228,255,.16),0 0 12px rgba(43,228,255,.8);flex:none}
+.lc-root .t-l{color:var(--leg)}.lc-root .t-e{color:var(--epic)}.lc-root .t-r{color:var(--rare)}.lc-root .t-c{color:var(--com)}
+
+/* buttons */
+.btn-p{display:flex;align-items:center;justify-content:center;gap:12px;height:64px;border-radius:999px;background:var(--pinkf);color:#fff;font-size:19px;font-weight:800;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,61,154,.55),0 10px 36px rgba(255,61,154,.42),0 0 72px rgba(255,61,154,.2)}
+.btn-p .ic{width:22px;height:22px}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--tx)}
+.lnk .ic{width:16px;height:16px;color:var(--tx2)}
+
+/* header */
+.hdr .wrap{display:flex;align-items:center;height:88px;gap:48px}
+/* L12 Gacha Ball lockup: ball 30 px, x-height 20 px, stems ~4.9 px (same weight as the old 30 px wordmark); lifted 2 px so its x-height centres on the nav labels and its ink centroid sits on the 44 px row centre */
+.logo{display:flex;align-items:center;flex:none;height:44px;border-radius:12px}
+.logo:focus-visible{outline-offset:6px}
+.lockup{display:block;width:197.3px;height:30px;position:relative;top:-2px}
+.lk-b{fill:var(--capsule)}.lk-l{fill:var(--cream)}.lk-m{fill:var(--tx2)}
+/* Windows High Contrast: fills set through custom properties are not forced, so the logo falls back to the one-colour mark */
+@media (forced-colors:active){.lk-b,.lk-l,.lk-m{fill:LinkText} }
+.nav{display:flex;gap:4px;flex:1}
+.nav a{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;color:var(--tx2)}
+.nav a.on{background:var(--s2);color:var(--tx)}
+.wallet{display:flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 20px;border-radius:999px;background:var(--s2);font-size:15px;font-weight:700}
+.wallet small{font-size:13px;color:var(--tx2);font-weight:600}
+.addr{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:var(--s3);font-size:14px}
+/* identicon in violet, not pink: the logo stays the only pink ball in the header */
+.ava{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#E4DAFF,#8E6BFF 45%,#3A2A80)}
+
+/* top: stage + panel */
+.top{display:grid;grid-template-columns:784px 1fr;gap:32px;padding-top:16px}
+.stage{position:relative;height:776px;border-radius:32px;overflow:hidden;background:#0A0712}
+.stage>img{position:absolute;left:-366px;top:-40px;width:1516px;height:853px;display:block}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;background:rgba(12,9,20,.78);font-size:14px;font-weight:600;color:var(--tx2)}
+.chip b{color:var(--tx);font-weight:700}
+.c-live{left:24px;top:28px}
+.cams{position:absolute;right:24px;top:24px;display:flex;padding:4px;border-radius:999px;background:rgba(12,9,20,.78)}
+.cams a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--tx2)}
+.cams a.on{background:var(--s3);color:var(--tx)}
+/* crank hotspot */
+.hot{position:absolute;left:372px;top:384px;width:24px;height:24px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 0 6px rgba(43,228,255,.18),0 0 18px rgba(43,228,255,.7);animation:ping 2s ease-out infinite}
+@keyframes ping{50%{box-shadow:0 0 0 12px rgba(43,228,255,.04),0 0 18px rgba(43,228,255,.5)} }
+.hot-line{position:absolute;left:398px;top:395px;width:142px;height:2px;background:linear-gradient(90deg,rgba(43,228,255,.9),rgba(43,228,255,.3))}
+.hot-tag{position:absolute;left:548px;top:366px;width:196px}
+.hot-tag b{display:block;font-size:17px;font-weight:800}
+.hot-tag span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--tx2)}
+/* delight: popped capsule */
+.pop{position:absolute;left:24px;top:252px;width:216px;padding:16px 18px 18px;border-radius:24px;background:rgba(29,23,41,.94);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+.pop-art{position:relative;z-index:0;height:132px;margin:-2px -2px 6px}
+/* the capsule is the logo ball (symbol.svg halves, unchanged): cream lid with its glint popped off the pink base, a seam flash in the pull's tier colour (Rare here; amber only for a Legendary), Rain Duck standing in the base */
+.cap-back,.cap-front{position:absolute;left:0;top:0;width:184px;height:132px}
+.cap-front{z-index:2}
+.cap-b{fill:var(--capsule)}.cap-l{fill:var(--cream)}.cap-in{fill:#7E1747}.cap-sh{fill:#000;fill-opacity:.35}
+.flash{fill:none;stroke:var(--rare);stroke-width:3;stroke-linecap:round}
+.duck{position:absolute;left:46px;top:17px;width:92px;height:92px;background:url(../shared/prizes/rain-duck.webp) center/contain no-repeat;animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6px) rotate(4deg)} }
+.pop-k{font-size:13px;font-weight:600;color:var(--tx2)}
+.pop-t{margin-top:2px;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pop-n{margin-top:4px;font-size:15px;font-weight:600}
+.pop-l{display:flex;gap:14px;margin-top:12px;font-size:14px}
+.pop-l a{color:var(--tx);font-weight:700;text-decoration:underline;text-decoration-color:rgba(248,244,255,.35);text-underline-offset:3px}
+
+.panel{display:flex;flex-direction:column;padding-top:8px}
+.meta{font-size:15px;font-weight:600;color:var(--tx2)}
+.meta b{color:var(--tx)}
+.panel h1{margin-top:6px;font-size:68px;line-height:1;font-weight:800;letter-spacing:-.026em}
+.stock{display:flex;align-items:center;gap:14px;margin-top:18px}
+.bar{flex:1;height:6px;border-radius:6px;background:#2B2340;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.stock span{font-size:15px;color:var(--tx2);white-space:nowrap}
+.stock b{color:var(--tx)}
+
+.play{margin-top:28px;padding:24px;border-radius:28px;background:var(--s1)}
+.p-row{display:flex;align-items:flex-end;justify-content:space-between}
+.p-price{display:flex;align-items:baseline;gap:10px}
+.p-price b{white-space:nowrap;font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.p-price span{white-space:nowrap;font-size:16px;color:var(--tx2);font-weight:600}
+.ev{text-align:right}
+.ev b{display:block;font-size:20px;font-weight:800;color:var(--tx)}
+.ev span{font-size:14px;color:var(--tx2)}
+.qty{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.qty a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;background:var(--s2);font-size:18px;font-weight:800}
+.qty a.on{background:var(--tx);color:#140F1E}
+.play .btn-p{margin-top:16px}
+.p-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:var(--tx2)}
+.p-hint .ic{width:18px;height:18px;color:var(--cyan)}
+
+.tiers{margin-top:28px}
+.t-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--tx2);padding:0 4px 8px}
+.t-row{display:grid;grid-template-columns:44px 1fr 76px 72px;align-items:center;gap:14px;height:56px;padding:0 4px}
+.t-row+.t-row{border-top:1px solid #211A2E}
+.t-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:14px;background:var(--s1)}
+.coin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;font-size:8px;font-weight:800;letter-spacing:.02em}
+.t-ico.nft{background:var(--s1) url(../shared/prizes/astro-hamster.webp) center/34px no-repeat}
+.t-name small{display:block;font-size:13px;font-weight:700;line-height:1.2}
+.t-name b{display:block;font-size:16px;font-weight:700;line-height:1.35;white-space:nowrap}
+.t-left{text-align:right;font-size:16px;font-weight:700}
+.t-left small{font-size:13px;color:var(--tx3);font-weight:600}
+.t-odds{text-align:right;font-size:16px;font-weight:700;color:var(--tx2)}
+.jack{color:var(--leg);text-shadow:0 0 18px rgba(255,181,71,.55)}
+
+/* sections */
+.sec{padding-top:120px}
+.sec-h h2{font-size:48px;line-height:1.05;font-weight:800;letter-spacing:-.024em}
+.sec-h p{margin-top:12px;max-width:640px;font-size:18px;color:var(--tx2)}
+/* odds & value */
+.odds{display:grid;grid-template-columns:640px 1fr;gap:72px;align-items:start;margin-top:48px}
+.boxmap{padding:40px;border-radius:32px;background:var(--s1)}
+.map{display:grid;grid-template-columns:repeat(20,20px);gap:8px}
+.map i{width:20px;height:20px;border-radius:50%}
+.map .p{box-shadow:inset 0 0 0 2px #3A3050}
+.map .c{background:var(--com)}
+.map .r{background:var(--rare)}
+.map .e{background:var(--epic)}
+.map .l{background:var(--leg);box-shadow:0 0 0 3px rgba(255,181,71,.25),0 0 16px rgba(255,181,71,.9)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:28px;font-size:15px;color:var(--tx2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.legend b{color:var(--tx)}
+.lg-l{background:var(--leg)}.lg-e{background:var(--epic)}.lg-r{background:var(--rare)}.lg-c{background:var(--com)}.lg-p{box-shadow:inset 0 0 0 2px #4A3F63}
+.ev-big{display:flex;align-items:baseline;gap:14px}
+.ev-big b{font-family:'Bricolage Grotesque',sans-serif;font-size:80px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ev-big span{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.ev-sub{margin-top:10px;font-size:18px;color:var(--tx2)}
+.ev-sub b{color:var(--tx)}
+.calc{margin-top:36px}
+.calc li{display:grid;grid-template-columns:120px 1fr 130px;align-items:center;height:52px;font-size:16px}
+.calc li+li{border-top:1px solid #211A2E}
+.calc .x{color:var(--tx2)}
+.calc .v{text-align:right;font-weight:700}
+.calc .tot{border-top:2px solid #3A3050;font-weight:800}
+.calc .tot .x{font-weight:500}
+.calc .tot .v{font-size:18px}
+.note{margin-top:20px;font-size:15px;color:var(--tx2)}
+/* fair + recent */
+.fair{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px}
+.proof li{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:16px;height:80px}
+.proof li+li{border-top:1px solid #211A2E}
+.step{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--s2);font-size:15px;font-weight:800;color:var(--tx)}
+.proof .lnk{font-size:15px}
+.mono{font-weight:700;color:var(--tx);letter-spacing:.01em}
+.feed-h{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;font-weight:600;color:var(--tx2);padding-bottom:8px}
+.feed li{display:grid;grid-template-columns:40px 1fr auto 72px;align-items:center;gap:14px;height:64px}
+.feed li+li{border-top:1px solid #211A2E}
+.av{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--s2);font-size:15px;font-weight:800;color:var(--tx2)}
+.av.me{background:radial-gradient(circle at 30% 30%,#E4DAFF,#8E6BFF 45%,#3A2A80);color:#fff}
+.who b{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.who span{font-size:14px;color:var(--tx2)}
+.won{font-size:16px;font-weight:700;text-align:right}
+.ago{font-size:14px;color:var(--tx3);text-align:right}
+/* prizes */
+.prizes{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:48px}
+.pz{padding:20px 20px 24px;border-radius:28px;background:var(--s1)}
+.pz-art{height:180px;border-radius:20px;background:radial-gradient(circle at 50% 62%,rgba(63,224,255,.22),rgba(63,224,255,0) 62%) ,var(--s2)}
+.pz-art.a1{background:url(../shared/prizes/astro-hamster.webp) center/150px no-repeat,radial-gradient(circle at 50% 62%,rgba(63,224,255,.22),rgba(63,224,255,0) 62%),var(--s2)}
+.pz-art.a2{background:url(../shared/prizes/rain-duck.webp) center/150px no-repeat,radial-gradient(circle at 50% 62%,rgba(63,224,255,.22),rgba(63,224,255,0) 62%),var(--s2)}
+.pz-art.a3{background:url(../shared/prizes/sushi-seal.webp) center/150px no-repeat,radial-gradient(circle at 50% 62%,rgba(63,224,255,.22),rgba(63,224,255,0) 62%),var(--s2)}
+.pz-art.a4{background:url(../shared/prizes/boba-panda.webp) center/150px no-repeat,radial-gradient(circle at 50% 62%,rgba(63,224,255,.22),rgba(63,224,255,0) 62%),var(--s2)}
+.pz h3{margin-top:18px;font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pz p{margin-top:2px;font-size:14px;color:var(--tx2)}
+.pz p b{font-weight:700}
+.coins{display:flex;flex-direction:column;justify-content:center;gap:14px;height:180px;padding:0 18px;border-radius:20px;background:var(--s2)}
+.coins li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800}
+.coins .coin{width:36px;height:36px;font-size:9px}
+.coins li small{margin-left:auto;font-size:13px;font-weight:700}
+
+/* footer */
+.ftr{margin-top:120px;border-top:1px solid #221B30}
+.ftr .wrap{display:flex;align-items:center;gap:40px;height:104px}
+/* footer sign-off: one-colour lockup in --tx2; at a 24 px ball the kit's small cut (favicon.svg) replaces the master ball */
+.ftr .lockup{width:157.9px;height:24px;top:-1px}
+.ftr nav{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--tx2)}
+.ftr p{margin-left:auto;font-size:14px;color:var(--tx3)}
+</style>
+</head>
+<body>
+<div class="lc-root">
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="home.html"><svg class="lockup" viewBox="-192 -45 973.39 148" role="img" aria-label="lootcade"><path class="lk-b" d="M-189.84 11.12Q-192 19.81 -192 29Q-192 59.65 -170.33 81.33Q-148.65 103 -118 103Q-98.4 103 -81.47 93.37Q-70.9 87.36 -62.99 78.54Q-62.5 78 -62.13 77.37Q-61.76 76.75 -61.52 76.06Q-61.28 75.37 -61.17 74.65Q-61.07 73.93 -61.11 73.2Q-61.15 72.47 -61.33 71.77Q-61.51 71.06 -61.82 70.4Q-62.14 69.75 -62.58 69.16Q-63.01 68.58 -63.55 68.09Q-65.15 66.66 -67.27 66.3Q-74.19 65.14 -81.01 63.48Q-93.02 60.57 -104.57 56.18Q-116.12 51.79 -127.03 45.99Q-137.94 40.19 -148.04 33.07Q-158.14 25.95 -167.27 17.62Q-172.46 12.89 -177.29 7.8Q-177.79 7.27 -178.39 6.85Q-178.99 6.43 -179.65 6.14Q-180.32 5.84 -181.03 5.68Q-181.74 5.52 -182.47 5.5Q-183.2 5.49 -183.91 5.61Q-184.63 5.73 -185.31 5.99Q-185.99 6.26 -186.61 6.65Q-187.23 7.04 -187.75 7.54Q-189.32 9.02 -189.84 11.12Z"></path><path class="lk-l" d="M-44 29Q-44 -1.65 -65.67 -23.33Q-87.35 -45 -118 -45Q-137.63 -45 -154.58 -35.34Q-168.46 -27.44 -177.73 -14.71Q-178.47 -13.7 -178.83 -12.5Q-179.19 -11.31 -179.15 -10.06Q-179.1 -8.81 -178.64 -7.65Q-178.18 -6.48 -177.37 -5.54Q-169.84 3.26 -161.29 11.06Q-152.57 19.01 -142.92 25.81Q-133.28 32.61 -122.86 38.15Q-112.45 43.69 -101.42 47.88Q-90.39 52.07 -78.92 54.85Q-67.66 57.58 -56.16 58.91Q-54.92 59.05 -53.7 58.78Q-52.48 58.51 -51.41 57.85Q-50.35 57.19 -49.56 56.22Q-48.78 55.25 -48.35 54.08Q-44 42.04 -44 29ZM-157.61 -14.99Q-138.03 -32.63 -111.81 -29.88Q-110.64 -29.75 -109.61 -29.19Q-108.57 -28.63 -107.83 -27.71Q-107.09 -26.8 -106.75 -25.67Q-106.42 -24.54 -106.54 -23.37Q-106.67 -22.2 -107.23 -21.16Q-107.79 -20.13 -108.71 -19.39Q-109.62 -18.65 -110.75 -18.31Q-111.88 -17.98 -113.05 -18.1Q-134.02 -20.3 -149.69 -6.2Q-150.57 -5.41 -151.68 -5.01Q-152.79 -4.62 -153.96 -4.68Q-155.14 -4.74 -156.2 -5.25Q-157.26 -5.76 -158.05 -6.63Q-158.84 -7.51 -159.23 -8.62Q-159.62 -9.73 -159.56 -10.9Q-159.5 -12.08 -158.99 -13.14Q-158.49 -14.21 -157.61 -14.99ZM0 -42V100H24V-42H0ZM143 50C143 20.73 119.27 -3 90 -3C60.73 -3 37 20.73 37 50C37 79.27 60.73 103 90 103C119.27 103 143 79.27 143 50ZM117.5 50C117.5 65.19 105.19 77.5 90 77.5C74.81 77.5 62.5 65.19 62.5 50C62.5 34.81 74.81 22.5 90 22.5C105.19 22.5 117.5 34.81 117.5 50ZM259 50C259 20.73 235.27 -3 206 -3C176.73 -3 153 20.73 153 50C153 79.27 176.73 103 206 103C235.27 103 259 79.27 259 50ZM233.5 50C233.5 65.19 221.19 77.5 206 77.5C190.81 77.5 178.5 65.19 178.5 50C178.5 34.81 190.81 22.5 206 22.5C221.19 22.5 233.5 34.81 233.5 50ZM281 -22V100H305V-22H281ZM266 0V21H326V0H266ZM428.39 85.46 409.44 68.4C401.82 76.86 389.78 79.75 379.15 75.67C368.52 71.59 361.5 61.39 361.5 50C361.5 38.61 368.52 28.41 379.15 24.33C389.78 20.25 401.82 23.14 409.44 31.6L428.39 14.54C413.71 -1.77 390.5 -7.34 370.01 0.52C349.52 8.38 336 28.06 336 50C336 71.94 349.52 91.62 370.01 99.48C390.5 107.34 413.71 101.77 428.39 85.46ZM544.39 50C544.39 20.73 520.66 -3 491.39 -3C462.12 -3 438.39 20.73 438.39 50C438.39 79.27 462.12 103 491.39 103C520.66 103 544.39 79.27 544.39 50ZM518.89 50C518.89 65.19 506.57 77.5 491.39 77.5C476.2 77.5 463.89 65.19 463.89 50C463.89 34.81 476.2 22.5 491.39 22.5C506.57 22.5 518.89 34.81 518.89 50ZM520.89 0V100H544.89V0H520.89ZM662.89 50C662.89 20.73 639.16 -3 609.89 -3C580.62 -3 556.89 20.73 556.89 50C556.89 79.27 580.62 103 609.89 103C639.16 103 662.89 79.27 662.89 50ZM637.39 50C637.39 65.19 625.07 77.5 609.89 77.5C594.7 77.5 582.39 65.19 582.39 50C582.39 34.81 594.7 22.5 609.89 22.5C625.07 22.5 637.39 34.81 637.39 50ZM639.39 -42V100H663.39V-42H639.39ZM767.78 85.46 748.83 68.4C739.96 78.25 725.33 80.38 714.02 73.45C702.72 66.53 697.96 52.53 702.71 40.15C707.46 27.78 720.36 20.55 733.39 22.96C746.43 25.38 755.89 36.74 755.89 50H781.39C781.39 24.45 763.16 2.54 738.04 -2.11C712.93 -6.77 688.06 7.16 678.91 31.01C669.75 54.86 678.91 81.85 700.7 95.19C722.48 108.54 750.68 104.45 767.78 85.46ZM698.89 36.5V57.5H780.86C781.86 50.49 781.44 43.35 779.64 36.5H698.89Z"></path></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a class="on" href="home.html">Explore</a>
+      <a href="#">Create machine</a>
+      <a href="#">My machines</a>
+      <a href="#">Activity</a>
+    </nav>
+    <a class="wallet" href="#">124.50 <small>USDC</small><span class="addr"><span class="ava"></span>7xKX…3fQa</span></a>
+  </div>
+</header>
+
+<main class="wrap top">
+  <section class="stage" aria-label="Cherry Pop, live 3D view">
+    <img src="img/hero.jpg" alt="Cherry Pop gacha machine on a glowing pedestal, lit pink and cyan">
+    <span class="chip c-live"><span class="live"></span><span><b>Live 3D</b> · drag to rotate</span></span>
+    <nav class="cams" aria-label="Camera">
+      <a class="on" href="#">Front</a><a href="#">Side</a><a href="#">Top</a>
+    </nav>
+
+    <span class="hot" aria-hidden="true"></span>
+    <span class="hot-line" aria-hidden="true"></span>
+    <p class="hot-tag"><b>Turn the crank</b><span>Drag the handle a full turn, or just hit Pull.</span></p>
+
+    <div class="pop" aria-label="Your last pull">
+      <div class="pop-art" aria-hidden="true">
+        <svg class="cap-back" viewBox="0 0 184 132"><ellipse class="cap-sh" cx="92" cy="126" rx="34.2" ry="3.5"></ellipse><g transform="translate(132 44) rotate(2) scale(0.8261) translate(-50 -50)"><path class="cap-l" d="M96 50Q96 30.95 82.53 17.47Q69.05 4 50 4Q37.8 4 27.26 10Q18.64 14.92 12.87 22.83Q12.41 23.46 12.19 24.2Q11.96 24.94 11.99 25.72Q12.02 26.5 12.3 27.22Q12.59 27.94 13.09 28.53Q17.77 34 23.09 38.85Q28.51 43.79 34.51 48.02Q40.5 52.24 46.98 55.69Q53.45 59.13 60.31 61.74Q67.16 64.34 74.29 66.07Q81.29 67.77 88.44 68.59Q89.21 68.68 89.97 68.51Q90.73 68.34 91.39 67.93Q92.05 67.52 92.54 66.92Q93.03 66.32 93.3 65.59Q96 58.11 96 50ZM25.38 22.65Q37.55 11.69 53.85 13.4Q54.57 13.48 55.22 13.83Q55.86 14.18 56.32 14.75Q56.78 15.31 56.99 16.02Q57.2 16.72 57.12 17.45Q57.05 18.17 56.7 18.82Q56.35 19.46 55.78 19.92Q55.21 20.38 54.51 20.59Q53.81 20.8 53.08 20.72Q40.04 19.35 30.3 28.12Q29.76 28.61 29.07 28.86Q28.38 29.1 27.65 29.06Q26.91 29.02 26.25 28.71Q25.59 28.39 25.1 27.85Q24.61 27.31 24.37 26.62Q24.13 25.93 24.16 25.19Q24.2 24.46 24.52 23.8Q24.83 23.14 25.38 22.65Z"></path></g><ellipse class="cap-in" cx="92" cy="86.3" rx="34.2" ry="7.6"></ellipse><path class="flash" d="M44.4 72.5L34 69.1"></path><path class="flash" d="M56 53.3L48.8 46.3"></path><path class="flash" d="M139.6 72.5L150 69.1"></path></svg>
+        <span class="duck"></span>
+        <svg class="cap-front" viewBox="0 0 184 132"><g transform="translate(92 84) rotate(-28) scale(0.8261) translate(-50 -50)"><path class="cap-b" d="M5.34 38.88Q4 44.29 4 50Q4 69.05 17.47 82.53Q30.95 96 50 96Q62.18 96 72.71 90.01Q79.28 86.28 84.2 80.8Q84.81 80.12 85.11 79.25Q85.41 78.39 85.37 77.48Q85.32 76.56 84.92 75.74Q84.53 74.91 83.84 74.3Q82.85 73.41 81.53 73.19Q77.23 72.46 72.99 71.44Q65.53 69.63 58.35 66.9Q51.17 64.17 44.39 60.56Q37.6 56.95 31.33 52.53Q25.05 48.1 19.37 42.93Q16.15 39.98 13.14 36.82Q12.51 36.16 11.68 35.79Q10.84 35.42 9.93 35.39Q9.01 35.37 8.16 35.7Q7.3 36.03 6.64 36.66Q5.67 37.58 5.34 38.88Z"></path></g></svg>
+      </div>
+      <p class="pop-k">Your last pull · 20s ago</p>
+      <p class="pop-t">Ooh, a Rare!</p>
+      <p class="pop-n">Rain Duck <span class="t-r">· ≈ 1.5 USDC</span></p>
+      <p class="pop-l"><a href="#">Verify</a><a href="#">Swap to USDC</a></p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Play Cherry Pop">
+    <p class="meta">Gacha by <b>@mochi.sol</b> · opened 3 days ago · 58 pulls</p>
+    <h1 class="d">Cherry Pop</h1>
+    <div class="stock"><span class="bar"><i style="width:71%"></i></span><span><b>142</b> / 200 capsules left</span></div>
+
+    <div class="play">
+      <div class="p-row">
+        <p class="p-price"><b>1 USDC</b><span>per pull</span></p>
+        <p class="ev"><b>EV 0.91 USDC</b><span>RTP 91% per pull</span></p>
+      </div>
+      <div class="qty" role="group" aria-label="Number of pulls">
+        <a class="on" href="#">×1</a>
+        <a href="#">×5</a>
+        <a href="#">×10</a>
+      </div>
+      <a class="btn-p" href="#">Pull ×1 · 1 USDC<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <p class="p-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path><path class="i" d="M9 12l2 2 4-4"></path></svg>Loot escrowed · result in ~1 s via MagicBlock VRF</p>
+    </div>
+
+    <div class="tiers">
+      <p class="t-head"><span>What's inside</span><span>left · odds now</span></p>
+      <div class="t-row">
+        <span class="t-ico t-l"><span class="coin" aria-hidden="true">USDC</span></span>
+        <p class="t-name"><small class="t-l">Legendary</small><b class="jack">50 USDC</b></p>
+        <p class="t-left">1 <small>/ 1</small></p>
+        <p class="t-odds">0.70%</p>
+      </div>
+      <div class="t-row">
+        <span class="t-ico t-e"><span class="coin" aria-hidden="true">USDC</span></span>
+        <p class="t-name"><small class="t-e">Epic</small><b>8 USDC</b></p>
+        <p class="t-left">3 <small>/ 5</small></p>
+        <p class="t-odds">2.11%</p>
+      </div>
+      <div class="t-row">
+        <span class="t-ico nft" aria-hidden="true"></span>
+        <p class="t-name"><small class="t-r">Rare</small><b>Capsule Critter NFT</b></p>
+        <p class="t-left">12 <small>/ 24</small></p>
+        <p class="t-odds">8.45%</p>
+      </div>
+      <div class="t-row">
+        <span class="t-ico t-c"><span class="coin" aria-hidden="true">USDC</span></span>
+        <p class="t-name"><small class="t-c">Common</small><b>0.3 USDC</b></p>
+        <p class="t-left">126 <small>/ 170</small></p>
+        <p class="t-odds">88.73%</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="sec" aria-label="Odds and value">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="d">Every capsule, counted.</h2>
+      <p>Cherry Pop is a box gacha: 200 capsules went in, 58 have popped. Your odds are simply what's left, so they shift with every pull.</p>
+    </div>
+    <div class="odds">
+      <div class="boxmap">
+        <div class="map" aria-label="Box map: 142 of 200 capsules left">
+<i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="e"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="l"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="e"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="e"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="r"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+        </div>
+        <div class="legend">
+          <span><i class="lg-l"></i><b>1</b> Legendary</span>
+          <span><i class="lg-e"></i><b>3</b> Epic</span>
+          <span><i class="lg-r"></i><b>12</b> Rare</span>
+          <span><i class="lg-c"></i><b>126</b> Common</span>
+          <span><i class="lg-p"></i><b>58</b> popped</span>
+        </div>
+      </div>
+      <div>
+        <p class="ev-big"><b>0.91</b><span>USDC</span></p>
+        <p class="ev-sub">back for every 1 USDC pull, on average · <b>RTP 91%</b></p>
+        <ul class="calc">
+          <li><span class="t-l">Legendary</span><span class="x">50 USDC × 1 / 142</span><span class="v">0.352</span></li>
+          <li><span class="t-e">Epic</span><span class="x">8 USDC × 3 / 142</span><span class="v">0.169</span></li>
+          <li><span class="t-r">Rare</span><span class="x">≈ 1.5 USDC floor × 12 / 142</span><span class="v">0.127</span></li>
+          <li><span class="t-c">Common</span><span class="x">0.3 USDC × 126 / 142</span><span class="v">0.266</span></li>
+          <li class="tot"><span>Per pull</span><span class="x">sum of all tiers</span><span class="v">0.91 USDC</span></li>
+        </ul>
+        <p class="note">Pull a common and the jackpot odds go up a little. When a tier runs out, its odds drop to zero.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Fair play and recent pulls">
+  <div class="wrap">
+    <div class="fair">
+      <div>
+        <div class="sec-h"><h2 class="d">Proof in every pull.</h2></div>
+        <p class="feed-h">Your last pull, step by step</p>
+        <ol class="proof">
+          <li><span class="step">1</span><p class="who"><b>You paid 1 USDC</b><span>From 7xKX…3fQa · tx <span class="mono">4xQm…9fK2</span></span></p><a class="lnk" href="#">Explorer<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M8 16L16 8M9 8h7v7"></path></svg></a></li>
+          <li><span class="step">2</span><p class="who"><b>MagicBlock VRF rolled a number</b><span>Back on-chain in ~1 s, anyone can check it</span></p><a class="lnk" href="#">Verify<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M8 16L16 8M9 8h7v7"></path></svg></a></li>
+          <li><span class="step">3</span><p class="who"><b>It picked 1 of the 143 capsules left</b><span><span class="t-r">Rare · Rain Duck</span>, now in your wallet</span></p></li>
+          <li><span class="step">4</span><p class="who"><b>The other 142 stay locked</b><span>Vault <span class="mono">9hF3…kQ2p</span> · the creator can't take them back</span></p><a class="lnk" href="#">Vault<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M8 16L16 8M9 8h7v7"></path></svg></a></li>
+        </ol>
+      </div>
+      <div>
+        <div class="sec-h"><h2 class="d">Just popped.</h2></div>
+        <p class="feed-h"><span class="live"></span>Live · 4 people pulling now</p>
+        <ul class="feed">
+          <li><span class="av me">Y</span><p class="who"><b>You</b><span class="t-r">Rare</span></p><span class="won">Rain Duck</span><span class="ago">20s</span></li>
+          <li><span class="av">L</span><p class="who"><b>@lunchbox</b><span class="t-c">Common</span></p><span class="won">0.3 USDC</span><span class="ago">40s</span></li>
+          <li><span class="av">K</span><p class="who"><b>@kenji</b><span class="t-r">Rare</span></p><span class="won">Rain Duck</span><span class="ago">3m</span></li>
+          <li><span class="av">M</span><p class="who"><b>@mira.sol</b><span class="t-c">Common</span></p><span class="won">0.3 USDC</span><span class="ago">5m</span></li>
+          <li><span class="av">P</span><p class="who"><b>@pixelpat</b><span class="t-e">Epic</span></p><span class="won">8 USDC</span><span class="ago">9m</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Prizes">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="d">What you could pop.</h2>
+      <p>Three USDC tiers plus 24 Capsule Critters. 12 critters are still in the box.</p>
+    </div>
+    <div class="prizes">
+      <div class="pz">
+        <ul class="coins">
+          <li><span class="coin t-l" aria-hidden="true">USDC</span>50<small class="t-l">Legendary</small></li>
+          <li><span class="coin t-e" aria-hidden="true">USDC</span>8<small class="t-e">Epic</small></li>
+          <li><span class="coin t-c" aria-hidden="true">USDC</span>0.3<small class="t-c">Common</small></li>
+        </ul>
+        <h3>USDC prizes</h3>
+        <p>Paid straight to your wallet</p>
+      </div>
+      <div class="pz"><div class="pz-art a1"></div><h3>Astro Hamster</h3><p><b class="t-r">Rare</b> · floor ≈ 1.5 USDC</p></div>
+      <div class="pz"><div class="pz-art a2"></div><h3>Rain Duck</h3><p><b class="t-r">Rare</b> · floor ≈ 1.5 USDC</p></div>
+      <div class="pz"><div class="pz-art a3"></div><h3>Sushi Seal</h3><p><b class="t-r">Rare</b> · floor ≈ 1.5 USDC</p></div>
+      <div class="pz"><div class="pz-art a4"></div><h3>Boba Panda</h3><p><b class="t-r">Rare</b> · floor ≈ 1.5 USDC</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a class="logo" href="home.html"><svg class="lockup" viewBox="-192 -45 973.39 148" role="img" aria-label="lootcade"><g transform="translate(-192 -45) scale(1.48)"><path class="lk-m" d="M1.02 39.87Q0 44.83 0 50Q0 70.71 14.64 85.36Q29.29 100 50 100Q62.79 100 73.95 93.9Q80.62 90.25 85.8 84.93Q86.49 84.22 86.86 83.3Q87.23 82.37 87.22 81.38Q87.2 80.38 86.81 79.47Q86.42 78.56 85.7 77.86Q84.6 76.79 83.08 76.52Q78.83 75.78 74.64 74.76Q66.43 72.77 58.54 69.77Q50.65 66.77 43.19 62.8Q35.74 58.84 28.84 53.97Q21.94 49.11 15.7 43.42Q12.51 40.51 9.52 37.41Q8.83 36.69 7.91 36.29Q7 35.9 6.01 35.88Q5.01 35.86 4.09 36.22Q3.16 36.59 2.45 37.28Q1.33 38.35 1.02 39.87Z"></path><path class="lk-m" d="M100 50Q100 29.29 85.36 14.64Q70.71 -0 50 -0Q37.16 0 25.98 6.14Q16.94 11.1 10.67 19.11Q10.14 19.79 9.87 20.61Q9.59 21.43 9.61 22.3Q9.63 23.16 9.94 23.97Q10.24 24.78 10.8 25.43L10.83 25.47Q15.94 31.46 21.76 36.77Q27.58 42.08 34.02 46.62Q40.46 51.16 47.42 54.86Q54.37 58.55 61.74 61.35Q69.1 64.15 76.76 66.01Q84.41 67.87 92.24 68.75L92.29 68.76Q93.15 68.85 93.99 68.66Q94.84 68.46 95.56 67.99Q96.29 67.52 96.82 66.83Q97.34 66.15 97.61 65.33Q100 57.92 100 50ZM24.76 17.69Q35.88 9 50 9Q51.19 9 52.3 9.46Q53.4 9.91 54.24 10.76Q55.09 11.6 55.54 12.7Q56 13.81 56 15Q56 16.19 55.54 17.3Q55.09 18.4 54.24 19.24Q53.4 20.09 52.3 20.54Q51.19 21 50 21Q40.01 21 32.15 27.15Q31.21 27.88 30.06 28.2Q28.91 28.52 27.72 28.37Q26.54 28.23 25.5 27.64Q24.46 27.05 23.72 26.11Q22.99 25.17 22.67 24.02Q22.35 22.87 22.5 21.69Q22.64 20.5 23.23 19.47Q23.82 18.43 24.76 17.69Z"></path></g><path class="lk-m" d="M0 -42V100H24V-42H0ZM143 50C143 20.73 119.27 -3 90 -3C60.73 -3 37 20.73 37 50C37 79.27 60.73 103 90 103C119.27 103 143 79.27 143 50ZM117.5 50C117.5 65.19 105.19 77.5 90 77.5C74.81 77.5 62.5 65.19 62.5 50C62.5 34.81 74.81 22.5 90 22.5C105.19 22.5 117.5 34.81 117.5 50ZM259 50C259 20.73 235.27 -3 206 -3C176.73 -3 153 20.73 153 50C153 79.27 176.73 103 206 103C235.27 103 259 79.27 259 50ZM233.5 50C233.5 65.19 221.19 77.5 206 77.5C190.81 77.5 178.5 65.19 178.5 50C178.5 34.81 190.81 22.5 206 22.5C221.19 22.5 233.5 34.81 233.5 50ZM281 -22V100H305V-22H281ZM266 0V21H326V0H266ZM428.39 85.46 409.44 68.4C401.82 76.86 389.78 79.75 379.15 75.67C368.52 71.59 361.5 61.39 361.5 50C361.5 38.61 368.52 28.41 379.15 24.33C389.78 20.25 401.82 23.14 409.44 31.6L428.39 14.54C413.71 -1.77 390.5 -7.34 370.01 0.52C349.52 8.38 336 28.06 336 50C336 71.94 349.52 91.62 370.01 99.48C390.5 107.34 413.71 101.77 428.39 85.46ZM544.39 50C544.39 20.73 520.66 -3 491.39 -3C462.12 -3 438.39 20.73 438.39 50C438.39 79.27 462.12 103 491.39 103C520.66 103 544.39 79.27 544.39 50ZM518.89 50C518.89 65.19 506.57 77.5 491.39 77.5C476.2 77.5 463.89 65.19 463.89 50C463.89 34.81 476.2 22.5 491.39 22.5C506.57 22.5 518.89 34.81 518.89 50ZM520.89 0V100H544.89V0H520.89ZM662.89 50C662.89 20.73 639.16 -3 609.89 -3C580.62 -3 556.89 20.73 556.89 50C556.89 79.27 580.62 103 609.89 103C639.16 103 662.89 79.27 662.89 50ZM637.39 50C637.39 65.19 625.07 77.5 609.89 77.5C594.7 77.5 582.39 65.19 582.39 50C582.39 34.81 594.7 22.5 609.89 22.5C625.07 22.5 637.39 34.81 637.39 50ZM639.39 -42V100H663.39V-42H639.39ZM767.78 85.46 748.83 68.4C739.96 78.25 725.33 80.38 714.02 73.45C702.72 66.53 697.96 52.53 702.71 40.15C707.46 27.78 720.36 20.55 733.39 22.96C746.43 25.38 755.89 36.74 755.89 50H781.39C781.39 24.45 763.16 2.54 738.04 -2.11C712.93 -6.77 688.06 7.16 678.91 31.01C669.75 54.86 678.91 81.85 700.7 95.19C722.48 108.54 750.68 104.45 767.78 85.46ZM698.89 36.5V57.5H780.86C781.86 50.49 781.44 43.35 779.64 36.5H698.89Z"></path></svg></a>
+    <nav aria-label="Footer"><a href="#">Docs</a><a href="#">Fairness</a><a href="#">Creators</a><a href="#">Terms</a><a href="#">Status</a></nav>
+    <p>Devnet · randomness by MagicBlock VRF · loot escrowed on Solana · © 2026 lootcade.fun</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
