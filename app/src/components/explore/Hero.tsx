@@ -11,7 +11,7 @@ import type { MachineWithState } from "@/hooks/useMachines";
 import { shortAddr, timeAgo } from "@/lib/format";
 import type { MintInfo } from "@/lib/mints";
 import { describePrizes, formatPrice } from "@/lib/prizes";
-import { pulls, type HeroStats, type LatestWin } from "./explore";
+import { isPinnedFeatured, pulls, type HeroStats, type LatestWin } from "./explore";
 import { Podium, studioBackground } from "./MachineThumb";
 
 const TIER_WORD = ["Common", "Rare", "Epic", "Legendary"] as const;
@@ -124,7 +124,7 @@ export function Hero({
               <>
                 <LiveDot pulse />
                 <span className="min-w-0 truncate">
-                  {pulls(featured!.state) > 0 ? "Most pulled right now" : "Featured"} · <b className="font-bold text-tx">{m.name}</b> by{" "}
+                  {pulls(featured!.state) > 0 && !isPinnedFeatured(featured!) ? "Most pulled right now" : "Featured"} · <b className="font-bold text-tx">{m.name}</b> by{" "}
                   <span className="mono">{shortAddr(m.creator)}</span>
                 </span>
               </>

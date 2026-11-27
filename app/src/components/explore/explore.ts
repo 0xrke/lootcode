@@ -56,8 +56,14 @@ export function tileBadge(m: MachineAccount, state: MachineStateAccount | null, 
 }
 
 /** The hero machine: the playable machine with the most pulls, gacha preferred. */
+/** Machine pinned to the home hero (NEXT_PUBLIC_FEATURED_MACHINE, e.g. the pink Bubblegum Cloud) while it is playable. */
+const PINNED_FEATURED = process.env.NEXT_PUBLIC_FEATURED_MACHINE?.trim() || null;
+export const isPinnedFeatured = (x: MachineWithState) => !!PINNED_FEATURED && x.machine.address.toBase58() === PINNED_FEATURED;
+
 export function pickFeatured(list: MachineWithState[]): MachineWithState | null {
   const playable = list.filter((x) => machineStatus(x.machine, x.state).playable);
+  const pinned = PINNED_FEATURED && playable.find((x) => x.machine.address.toBase58() === PINNED_FEATURED);
+  if (pinned) return pinned;
   const best = (xs: MachineWithState[]) => xs.reduce<MachineWithState | null>((a, b) => (!a || pulls(b.state) > pulls(a.state) ? b : a), null);
   return best(playable.filter((x) => x.machine.kind === KIND.GACHA)) ?? best(playable);
 }
