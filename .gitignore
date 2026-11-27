@@ -21,3 +21,4 @@ shots/
 .DS_Store
 *.log
 .vercel
+.env*

@@ -1,0 +1,16 @@
+/keys
+/shots
+/target
+**/target
+**/node_modules
+**/.next
+/.anchor
+/test-ledger
+/spikes
+/programs
+/tests
+/design
+/docs
+/assets
+*.log
+.env*.local
